@@ -381,6 +381,33 @@ button,a,summary,input,select{touch-action:manipulation}
 .steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:6px 0}.steps li{counter-increment:s;position:relative;padding-left:46px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}.steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}.steps li>b{font-weight:600;font-size:16px}.steps span{font-size:14px;line-height:1.6;color:#d3d8f0}.steps form{width:100%}.steps .err{color:#ffc9cf;font-size:14px;line-height:1.5}
 .opt2 .btn{flex:none;white-space:nowrap;padding:0 16px}.steps a.btn{text-decoration:none;display:inline-grid;place-items:center}
 body:not(.night) :is(.steps span,.syp small){color:#46547f}body:not(.night) .steps .err{color:#a81f33}
+
+/* notlar ve işaretleme */
+.ov{position:absolute;inset:0;pointer-events:none;z-index:2}.ov i{position:absolute;border-radius:3px;background:rgba(44,111,214,.3)}.gece .ov i{background:rgba(120,170,255,.38)}
+.ov b{position:absolute;width:2px;margin-left:-1px;background:var(--blue)}.ov b::after{content:"";position:absolute;left:-6px;width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 1px 4px rgba(10,20,60,.4)}.ov .s::after{top:-13px}.ov .e::after{bottom:-13px}
+.desk.pen{cursor:crosshair}.rb[data-r=pen][aria-pressed=true]{background:var(--blue);color:#fff!important}.rb[data-r=pen][aria-pressed=true] .ic,.rb[data-r=list][aria-pressed=true] .ic{fill:none!important}
+.pop{position:absolute;z-index:6;max-width:min(420px,calc(100vw - 16px));padding:6px;border-radius:16px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 1px rgba(130,165,225,.35),0 14px 40px rgba(20,45,110,.3);color:var(--ink)}
+.pop>div{display:flex;align-items:center}.pop span{width:1px;height:24px;margin:0 4px;background:var(--line)}.pop p{margin:4px 10px 6px;font-size:14px;line-height:1.5;max-height:112px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.hc{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}.hc i{width:26px;height:26px;border-radius:50%;background:var(--a);box-shadow:inset 0 0 0 2px var(--b);transition:transform .2s var(--ease)}.hc:hover i{transform:scale(1.15)}.hc[aria-pressed=true] i{box-shadow:inset 0 0 0 2px var(--b),0 0 0 3px #fff,0 0 0 5px var(--b)}
+.hb2{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 11px;border-radius:11px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}.hb2 .ic{width:18px;height:18px}.hb2:hover{background:#e9f0fd}.hb2.sure{background:#fdecec;color:#a81f1f}
+.drw{position:absolute;z-index:7;top:0;right:0;bottom:0;width:min(400px,100vw);display:flex;flex-direction:column;background:rgba(248,251,255,.93);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);color:var(--ink);box-shadow:-1px 0 rgba(130,165,225,.35),-24px 0 60px rgba(25,55,120,.24);transform:translateX(105%);transition:transform .42s var(--ease);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}.drw.on{transform:none}
+.reader.wide{padding-right:400px}.wide .side.r{right:414px}
+.drw header{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px}.drw .seg{margin:0;flex:1}.drw .seg button{flex:1;justify-content:center;padding:0 8px}.drw .sx{background:none;color:var(--ink);flex:none}
+.dbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 16px 20px}.dbody .nil{margin:8px 2px 14px}.dbody h3{font-size:14px;margin:20px 2px 8px;color:var(--mute);font-weight:600}.dbody .load{height:120px}
+.drw footer{display:flex;align-items:center;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}.drw footer span{margin-right:auto}.pp{min-height:40px;padding:0 15px;border-radius:99px;font-size:14px;font-weight:500;color:#26345f;background:#fff;box-shadow:inset 0 0 0 1px #c5d3ea}.pp.krem{background:#f4e7cb;box-shadow:inset 0 0 0 1px #dccba4}.pp.gece{background:#23252b;color:#eceae4;box-shadow:none}.pp[aria-pressed=true]{outline:2.500px solid var(--blue);outline-offset:2px}
+.toc{list-style:none;margin:0;padding:0}.toc button{display:flex;gap:12px;align-items:baseline;width:100%;min-height:44px;padding:10px 12px 10px calc(12px + var(--d)*18px);border-radius:10px;text-align:left;font-size:15px;line-height:1.45}.toc button:hover{background:rgba(44,95,214,.08)}.toc span{flex:1;min-width:0;overflow-wrap:anywhere}.toc small{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}.toc [aria-current]{background:rgba(44,95,214,.13);color:#1b4bb3;font-weight:600}
+.ths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}.ths button{display:grid;gap:5px;justify-items:center;border-radius:8px}.ths span{display:block;width:100%;aspect-ratio:var(--ar);background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #d5dfef,0 4px 10px rgba(30,60,120,.12);transition:transform .25s var(--ease),box-shadow .25s}.ths button:hover span{transform:translateY(-3px);box-shadow:0 0 0 1px #aebfe0,0 10px 20px rgba(30,60,120,.2)}.ths canvas{display:block;width:100%;height:100%;object-fit:contain}.ths small{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.ths small .ic{width:13px;height:13px;color:#b27800}.ths [aria-current] span{box-shadow:0 0 0 3px var(--blue)}.ths [aria-current] small{color:#1b4bb3;font-weight:600}
+.btn.soft2{width:100%;background:#fff;color:#1f4fbf;box-shadow:inset 0 0 0 1px #c3d3ef}.btn.soft2:hover{background:#eef4ff}.bm{display:flex;flex-wrap:wrap;gap:8px}.bm button{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 13px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-variant-numeric:tabular-nums}.bm .ic{width:15px;height:15px;color:#b27800}.bm button:hover{background:#fff6e2}
+.nt{display:flex;align-items:flex-start;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);margin-top:10px;overflow:hidden;position:relative}.nt::before,.ncard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--b)}.nt>button:first-child{flex:1;min-width:0;text-align:left;padding:12px 4px 12px 18px}.nt q,.ncard q{display:block;quotes:none;font-size:14.500px;line-height:1.6;overflow-wrap:anywhere}.nt q{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.nt p,.ncard p{margin:0;font-size:14.500px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}:is(.nt,.ncard) :is(q,em)+p{margin-top:8px;padding-top:8px;border-top:1px dashed #cfdaee;font-weight:500}.nt em,.ncard em{font-style:normal;color:var(--mute);font-size:14px}.nt small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.ned{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.ned .ic{width:18px;height:18px}.ned:hover{background:#e9f0fd;color:#1f4fbf}
+.field textarea{display:block;width:100%;margin-top:4px;border:1px solid #c9cce0;border-radius:11px;padding:11px 13px;background:#fff;font:inherit;font-weight:400;font-size:16px;line-height:1.55;color:var(--ink);resize:vertical}.field textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,228,.18)}
+.nq{margin:14px 0 0;padding:4px 0 4px 14px;border-left:4px solid var(--b);max-height:150px;overflow:auto;font-size:14.500px;line-height:1.6}.hcs{display:flex}.note .hcs{margin:8px 0 0 -8px}
+.nx{display:flex;gap:10px;margin-left:auto}.nx .btn{padding:0 18px}.nx .ghost{background:#fff;box-shadow:inset 0 0 0 1px #c9d6ec}
+.ngrp{padding-top:30px}.nhead{display:flex;align-items:center;gap:14px;text-align:left;padding:4px 14px 4px 4px;border-radius:12px;transition:background .2s}.nhead:hover{background:rgba(44,95,214,.08)}.nhead img{width:44px;height:63px;object-fit:cover;border-radius:2px 4px 4px 2px;box-shadow:0 4px 10px rgba(10,13,35,.25)}.nhead b{display:block;font-size:18px;font-weight:600}.nhead small{color:var(--mute);font-size:14px}
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;align-items:start;margin-top:14px}.ncard{position:relative;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .3s,border-color .3s}.ncard:hover{box-shadow:0 12px 28px rgba(19,45,100,.13);border-color:#b7c8ee}.ncard>button{display:block;width:100%;text-align:left;padding:16px 18px 4px 22px}.ncard footer{display:flex;align-items:center;justify-content:space-between;padding:0 6px 4px 22px}.ncard small{color:var(--mute);font-size:13px}
+.nempty{text-align:center;padding:54px 16px}.nempty h2{margin-top:26px;font-size:24px}.nempty p{color:var(--mute);max-width:470px;margin:8px auto 0;line-height:1.65}.demo{width:230px;margin:0 auto;padding:26px 24px;background:#fff;border-radius:6px 12px 12px 6px;box-shadow:0 18px 40px rgba(40,85,170,.18);display:grid;gap:12px}.demo i{height:9px;border-radius:5px;background:#dde6f4}.demo .a{background:#ffe169;box-shadow:0 2px #d99a00;height:13px}.demo .s{width:62%}.demo .b{background:#a5d2ff;box-shadow:0 2px #2c6fd6;height:13px;width:80%}.ready .demo .a,.ready .demo .b{transform-origin:0 50%;animation:ciz .9s var(--ease) .3s backwards}.demo .s{animation-delay:.9s!important}.demo .b{animation-delay:1.500s!important}@keyframes ciz{from{transform:scaleX(0)}}
+@media(max-width:820px){.nav button{font-size:11.500px;padding:0 2px}.nx{margin-left:0;width:100%}.nx .btn{flex:1}.pop .hb2{padding:0 8px;gap:4px;font-size:13px}.pop .hc{width:38px}.pop span{margin:0 1px}.drw{top:auto;left:0;width:auto;height:min(78dvh,640px);border-radius:22px 22px 0 0;transform:translateY(105%);padding-top:0;box-shadow:0 -1px rgba(130,165,225,.35),0 -20px 60px rgba(25,55,120,.28)}.rbar .rb{padding:0;min-width:42px}}
+@media(max-width:820px) and (max-height:480px){.drw{height:94dvh}}
 </style>
 </head>
 <body>
@@ -449,6 +476,7 @@ const P = {
   dots: 'M5 12h.01M12 12h.01M19 12h.01', mark: 'M6 3h12v18l-6-4.500L6 21z', find: 'M21 21l-4.500-4.500M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z', up: 'M12 16V4m-5 5 5-5 5 5M4 20h16',
   pen: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', full: 'M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5', one: 'M7 3h10v18H7z', two: 'M3 4h9v16H3zM12 4h9v16h-9z', sun: 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z', minus: 'M5 12h14', x: 'M6 6l12 12M18 6 6 18', aup: 'M12 19V5m-6 6 6-6 6 6', adown: 'M12 5v14m-6-6 6 6 6-6', cloud: 'M7 18.500h10.500a4 4 0 0 0 .6-7.950A6.200 6.200 0 0 0 6.200 9.300 4.700 4.700 0 0 0 7 18.500z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', list: 'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'
 };
+Object.assign(P, { note: 'M5 4h14v11l-5 5H5zM14 20v-5h5M8.500 8.500h7M8.500 12h4', copy: 'M9 9h11v11H9zM5.500 15H4V4h11v1.500', bin: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', toc: 'M4 5h16M8 10h12M8 15h12M4 20h16' });
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 function toast(t) {
   const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; $('#toasts').append(e);
@@ -585,7 +613,7 @@ const cell = (b, i, anim) => `<div class="cell ${S.land.has(b.id) ? 'land' : ani
 const dateTr = (t) => new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 const listRow = (b, i, anim) => `<button class="lrow ${anim || S.land.has(b.id) ? 'enter' : ''}" data-key="${b.id}" data-act="open" data-id="${b.id}" style="--i:${Math.min(i, 14)}"><img src="${b.cover}" alt=""><span class="lt"><b>${esc(b.title)}</b><small>${esc(b.author || 'Yazar belirtilmemiş')}</small></span><span class="lc">${esc(b.cat || 'Diğer')}</span><span class="ld">${dateTr(b.added)}</span><span class="lp">${status(b)}${progBar(b)}</span></button>`;
 const chips = (sel, act, withAll) => `<div class="chips">${(withAll ? [null] : []).concat(S.cats).map((c) => `<button type="button" class="chip" data-act="${act}" data-cat="${esc(c ?? '')}" aria-pressed="${sel === c}">${esc(c ?? 'Tümü')}${withAll ? `<small>${c ? S.books.filter((b) => b.cat === c).length : S.books.length}</small>` : ''}</button>`).join('')}</div>`;
-const NAV = [['home', 'Ana Sayfa'], ['all', 'Kitaplarım'], ['cats', 'Kategoriler'], ['stats', 'Dijital Denge']];
+const NAV = [['home', 'Ana Sayfa'], ['all', 'Kitaplarım'], ['cats', 'Kategoriler'], ['notes', 'Notlarım'], ['stats', 'Dijital Denge']];
 
 function week() {
   const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - (now.getDay() + 6) % 7);
@@ -608,14 +636,14 @@ function render(anim = true) {
     <div class="stagewrap"><div class="wrap" style="position:relative"><div class="flow" id="flow">${l.map((b, i) => `<div class="slot" data-i="${i}">${bookHtml(b, 'hero')}</div>`).join('')}</div><button class="arrow l" data-act="prev" aria-label="Önceki kitap">${ic('left')}</button><button class="arrow r" data-act="next" aria-label="Sonraki kitap">${ic('right')}</button></div><div class="cap" id="cap" aria-live="polite"></div></div>
     <main class="wrap page">${groups().map(([c, g], j) => `<section class="grp enter" style="--i:${j * 2}"><div class="sec"><h2>${esc(c || 'Diğer')}</h2><span class="cnt">${g.length} kitap</span><span class="gb"><button data-act="row" data-d="-1" aria-label="${esc(c || 'Diğer')}: geri kaydır">${ic('left')}</button><button data-act="row" data-d="1" aria-label="${esc(c || 'Diğer')}: ileri kaydır">${ic('right')}</button></span>${c ? `<button class="link" data-act="gocat" data-cat="${esc(c)}">Tümünü gör</button>` : ''}</div><div class="rowwrap"><div class="board"></div><div class="row">${g.map((b, i) => cell(b, i, anim)).join('')}</div></div></section>`).join('')}</main>`;
   } else {
-    const t = { all: ['Kitaplarım', `${has} kitap`], cats: ['Kategoriler', 'Bir kategoriye tıkla, rafını gör'], stats: ['Dijital Denge', 'Ne kadar, ne zaman ve hangi kitabı okudun'] }[V]; let b = '';
+    const t = { all: ['Kitaplarım', `${has} kitap`], cats: ['Kategoriler', 'Bir kategoriye tıkla, rafını gör'], notes: ['Notlarım', 'Altını çizdiğin yerler ve yazdığın notlar'], stats: ['Dijital Denge', 'Ne kadar, ne zaman ve hangi kitabı okudun'] }[V]; let b = '';
     if (V === 'all') b = `<div class="tools">${chips(S.cat, 'cat', true)}<div class="tr"><label class="search">${ic('find')}<input id="q" placeholder="Kitap veya yazar ara" aria-label="Kitap veya yazar ara" value="${esc(S.q)}"></label><label class="sel"><span>Sırala</span><select id="sort">${Object.entries(SORT).map(([k, v]) => `<option value="${k}" ${S.prefs.sort === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label><div class="seg" role="group" aria-label="Görünüm">${[['shelf', 'Raf', 'grid'], ['list', 'Liste', 'list']].map(([k, n, i]) => `<button data-act="mode" data-m="${k}" aria-pressed="${S.prefs.mode === k}">${ic(i)}${n}</button>`).join('')}</div></div></div><div id="shelf"></div>`;
     if (V === 'cats') b = `<div class="cats">${S.cats.map((c, i) => { const l = sorted(S.books.filter((x) => x.cat === c)); return `<button class="cat enter" style="--i:${i}" data-act="gocat" data-cat="${esc(c)}"><span class="fan" style="--n:${l.length > 1 ? 1 : 0}">${l.slice(0, 3).map((x) => `<img src="${x.cover}" alt="">`).join('') || '<em></em>'}</span><b>${esc(c)}</b><small>${l.length ? l.length + ' kitap' : 'Henüz kitap yok'}</small></button>`; }).join('')}</div>`;
-    if (V === 'stats') b = '<div id="dd"></div>';
+    if (V === 'stats') b = '<div id="dd"></div>'; if (V === 'notes') b = notesHtml();
     h = `<div class="wrap head2"><h1>${t[0]}</h1><p>${t[1]}</p></div><main class="wrap page">${b}</main>`;
   }
   const pg = document.createElement('div'); pg.id = 'page'; pg.innerHTML = h; $('#page').replaceWith(pg);
-  if ($('#shelf')) drawShelf(anim); if ($('#dd')) drawStats(anim); if ($('#flow')) { flow(); swipeFlow(); rowBtns(); } if (V !== 'all') S.land.clear();
+  if ($('#shelf')) drawShelf(anim); if ($('#dd')) drawStats(anim); if ($('#nts')) drawNotes(anim); if ($('#flow')) { flow(); swipeFlow(); rowBtns(); } if (V !== 'all') S.land.clear();
 }
 const rowBtns = () => $$('.grp').forEach((g) => { const r = $('.row', g); $('.gb', g).hidden = r.scrollWidth <= r.clientWidth + 4; });
 function pill() { const i = $('.nav i'), c = $('.nav [aria-current]'); if (c) { i.style.width = c.offsetWidth + 'px'; i.style.transform = `translateX(${c.offsetLeft}px)`; } }
@@ -673,7 +701,7 @@ function drawSet() {
   if (T === 'books') b = S.books.length ? `<div class="slist">${sorted(S.books).map((x) => `<button data-s="edit" data-id="${x.id}"><img src="${x.cover}" alt=""><span><b>${esc(x.title)}</b><small>${esc([x.author, x.cat || 'Diğer'].filter(Boolean).join(' · '))}</small></span>${ic('pen')}</button>`).join('')}</div>` : '<p class="hint">Henüz kitap yok. Önce PDF ekle.</p>';
   if (T === 'cats') b = `<form class="newcat"><input maxlength="30" placeholder="Yeni kategori adı" aria-label="Yeni kategori adı"><button class="btn">Ekle</button></form><p class="hint">Ana sayfadaki raflar bu sırayla görünür.</p><div class="scats">${S.cats.map((c, i) => `<div data-cat="${esc(c)}"><input maxlength="30" value="${esc(c)}" aria-label="Kategori adı"><small>${S.books.filter((x) => x.cat === c).length}</small><button data-s="up" aria-label="${esc(c)}: yukarı taşı" ${i ? '' : 'disabled'}>${ic('aup')}</button><button data-s="down" aria-label="${esc(c)}: aşağı taşı" ${i < S.cats.length - 1 ? '' : 'disabled'}>${ic('adown')}</button><button data-s="delcat" aria-label="${esc(c)}: sil">${ic('x')}</button></div>`).join('')}</div>`;
   if (T === 'sync') b = `<div id="sy">${syncHtml()}</div>`;
-  if (T === 'look') b = `<div class="opt2"><span><b>Renk teması</b><small>Açık mavi ya da koyu lacivert</small></span><div class="seg" role="group" aria-label="Renk teması"><button data-s="theme" data-m="" aria-pressed="${!S.prefs.night}">Açık</button><button data-s="theme" data-m="1" aria-pressed="${!!S.prefs.night}">Gece Mavisi</button></div></div><label class="opt2"><span><b>Hareketli arka plan</b><small>Dalgalar ve renkler yavaşça akar</small></span><input type="checkbox" data-s="motion" ${S.prefs.still ? '' : 'checked'}></label><div class="opt2"><span><b>Okuma kaydı</b><small>Kaldığın yerler, işaretler ve kategoriler. PDF'ler dahil değildir.</small></span></div><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="btn soft" data-s="backup">Yedekle</button><button class="btn soft" data-s="restore">Yedekten yükle</button></div><p class="hint">${SY.on ? SY.where : 'Kitapların yalnızca bu cihazda durur, internete gönderilmez.'}</p>`;
+  if (T === 'look') b = `<div class="opt2"><span><b>Renk teması</b><small>Açık mavi ya da koyu lacivert</small></span><div class="seg" role="group" aria-label="Renk teması"><button data-s="theme" data-m="" aria-pressed="${!S.prefs.night}">Açık</button><button data-s="theme" data-m="1" aria-pressed="${!!S.prefs.night}">Gece Mavisi</button></div></div><label class="opt2"><span><b>Hareketli arka plan</b><small>Dalgalar ve renkler yavaşça akar</small></span><input type="checkbox" data-s="motion" ${S.prefs.still ? '' : 'checked'}></label><div class="opt2"><span><b>Okuma kaydı</b><small>Kaldığın yerler, işaretler, notların ve kategoriler. PDF'ler dahil değildir.</small></span></div><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="btn soft" data-s="backup">Yedekle</button><button class="btn soft" data-s="restore">Yedekten yükle</button></div><p class="hint">${SY.on ? SY.where : 'Kitapların yalnızca bu cihazda durur, internete gönderilmez.'}</p>`;
   $('#set').innerHTML = `<header><h2>Ayarlar</h2><button class="sx" data-s="close" aria-label="Ayarları kapat">${ic('x')}</button></header><nav class="stabs" aria-label="Ayar bölümleri">${TABS.map(([k, n, i]) => `<button data-s="tab" data-t="${k}" ${T === k ? 'aria-current="true"' : ''}>${ic(i)}${n}</button>`).join('')}</nav><div class="sbody" data-t="${T}">${b}</div>`;
 }
 const refresh = () => { render(false); if (back) drawSet(); };
@@ -723,7 +751,7 @@ async function addFiles(files) {
     for (const { f, b } of good.reverse()) {
       Object.assign(b, { id: 'k' + at.toString(36) + Math.random().toString(36).slice(2, 8), title: b.title || cleanName(f.name), last: 1, opened: 0, added: at++, marks: [] });
       const old = S.pending.find((x) => x.file === b.file && x.size === b.size);
-      if (old) { Object.assign(b, { title: old.title, author: old.author, cat: S.cats.includes(old.cat) ? old.cat : b.cat, last: clamp(old.last, 1, b.pages), opened: old.opened, marks: old.marks || [], seen: old.seen, done: old.done }); if (/^k[a-z0-9]+$/.test(old.id) && !S.books.some((x) => x.id === old.id)) b.id = old.id; S.pending = S.pending.filter((x) => x !== old); saveKv('pending', S.pending); }
+      if (old) { Object.assign(b, { title: old.title, author: old.author, cat: S.cats.includes(old.cat) ? old.cat : b.cat, last: clamp(old.last, 1, b.pages), opened: old.opened, marks: old.marks || [], notes: joinNotes(cleanNotes(old.notes, b.pages), b.notes), seen: old.seen, done: old.done }); if (/^k[a-z0-9]+$/.test(old.id) && !S.books.some((x) => x.id === old.id)) b.id = old.id; S.pending = S.pending.filter((x) => x !== old); saveKv('pending', S.pending); }
       applyCover(b);
       try { await tx(['books', 'files'], 'readwrite', (t) => { t.objectStore('files').put(f, b.id); t.objectStore('books').put(b); }); S.books.push(b); done.push(b); poke(); } catch { toast(`"${b.title}" kaydedilemedi. Diskte yer kalmamış olabilir.`); }
     }
@@ -741,7 +769,7 @@ function editBook(o) {
   $('[data-x]', d).onclick = () => d.close();
   $('[data-ok]', d).onclick = async () => { Object.assign(o, b, { cv: undefined, mt: Date.now() }); await saveBook(o); d.close(); refresh(); toast('Kaydedildi'); };
   $('[data-del]', d).onclick = async (e) => {
-    if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = SY.on ? 'Evet, tüm cihazlardan kaldır' : 'Evet, raftan kaldır'; return; }
+    if (!e.target.dataset.sure) { e.target.dataset.sure = 1; const k = notesOf(o).length; e.target.textContent = (k ? `Evet, ${k} notuyla birlikte ` : 'Evet, ') + (SY.on ? 'tüm cihazlardan kaldır' : 'raftan kaldır'); return; }
     if (SY.on) { SY.gone[keyOf(o)] = Date.now(); await saveKv('gone', SY.gone); poke(); }
     await tx(['books', 'files'], 'readwrite', (t) => { t.objectStore('books').delete(o.id); t.objectStore('files').delete(o.id); });
     S.books = S.books.filter((x) => x !== o); d.close(); refresh(); toast('Raftan kaldırıldı. Asıl PDF dosyana dokunulmadı.');
@@ -750,17 +778,20 @@ function editBook(o) {
 async function backup() {
   const data = { app: 'kutuphanem', v: 3, cats: S.cats, log: S.log, stat: S.stat, books: S.books.map(({ cover, page, img, ...b }) => b).concat(S.pending) };
   const file = new File([JSON.stringify(data)], `kutuphanem-yedek-${dayKey(new Date())}.json`, { type: 'application/json' });
-  if (SY.dl) { try { await SY.dl.save({ filename: file.name, data: file }); toast('Okuma kaydın indirildi. PDF dosyaların bu yedeğe dahil değil.'); } catch {} return; }
+  return saveFile(file, 'Okuma kaydın indirildi. PDF dosyaların bu yedeğe dahil değil.');
+}
+async function saveFile(file, done) {
+  if (SY.dl) { try { await SY.dl.save({ filename: file.name, data: file }); toast(done); } catch (e) { console.warn('indirme', e?.code || e); if (e?.code && !/declin|cancel|denied|abort/i.test(e.code)) toast('Dosya indirilemedi.'); } return; }
   if (touch && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  toast('Okuma kaydın indirildi. PDF dosyaların bu yedeğe dahil değil.');
+  toast(done);
 }
 async function restore(f) {
   try {
     const o = JSON.parse(await f.text()); if (o.app !== 'kutuphanem' || !Array.isArray(o.books)) throw 0;
     for (const c of o.cats || []) if (typeof c === 'string' && !S.cats.includes(c)) S.cats.push(c);
     const miss = [], ids = new Map();
-    for (const x of o.books) { const b = S.books.find((y) => y.file === x.file && y.size === x.size); if (b) ids.set(x.id, b.id); if (!b) miss.push(x); else if ((+x.opened || 0) > b.opened) { b.last = clamp(+x.last || 1, 1, b.pages); b.opened = b.pt = +x.opened; b.marks = (x.marks || []).map(Number).filter(Boolean); b.mkt = b.opened; await saveBook(b); } }
+    for (const x of o.books) { const b = S.books.find((y) => y.file === x.file && y.size === x.size); if (b) ids.set(x.id, b.id); if (b && x.notes) { b.notes = joinNotes(b.notes, cleanNotes(x.notes, b.pages)); await saveBook(b); } if (!b) miss.push(x); else if ((+x.opened || 0) > b.opened) { b.last = clamp(+x.last || 1, 1, b.pages); b.opened = b.pt = +x.opened; b.marks = (x.marks || []).map(Number).filter(Boolean); b.mkt = b.opened; await saveBook(b); } }
     S.pending = miss; saveKv('pending', miss); saveCats(); const skip = SY.on ? new Set(Object.keys(S.log).concat(Object.keys(S.stat.d))) : new Set(); if (SY.on) for (const q of [o.log || {}, o.stat?.d || {}]) for (const k of Object.keys(q)) if (skip.has(k)) delete q[k]; if (SY.on && o.stat?.ses) o.stat.ses = o.stat.ses.filter((x) => !S.stat.ses.some((y) => y.t === +x.t)); track((st, lg) => { for (const [k, v] of Object.entries(o.log || {})) if (/^\d{4}-\d\d-\d\d$/.test(k)) lg[k] = Math.max(lg[k] || 0, +v || 0); mergeStat(st, o.stat || {}, ids); }); await flushStat(); refresh();
     toast(miss.length ? `Yedek yüklendi. ${miss.length} kitabın PDF'ini yeniden ekleyince kaldığın yer geri gelir.` : 'Yedek yüklendi.');
   } catch { toast('Bu dosya bir Kütüphanem yedeği değil.'); }
@@ -804,6 +835,7 @@ class Curl {
     t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, cv); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     this.tx.set(cv, t); while (this.tx.size > 9) { const k = this.tx.keys().next().value; gl.deleteTexture(this.tx.get(k)); this.tx.delete(k); } return t;
   }
+  drop(cv) { const t = cv && this.tx.get(cv); if (t) { this.gl.deleteTexture(t); this.tx.delete(cv); } }
   size(w, h, dpr) { this.w = w; this.h = h; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); this.gl.viewport(0, 0, this.cv.width, this.cv.height); }
   set(pr, o) { const gl = this.gl; for (const k in o) { const u = pr.u[k]; if (!u) continue; const v = o[k]; u[1] === gl.FLOAT ? gl.uniform1f(u[0], v) : u[1] === gl.FLOAT_VEC2 ? gl.uniform2f(u[0], v[0], v[1]) : u[1] === gl.FLOAT_VEC3 ? gl.uniform3f(u[0], ...v) : gl.uniform1i(u[0], v); } }
   draw(all, l) {
@@ -826,9 +858,9 @@ function toned(c, p) {
 }
 class Reader {
   constructor(b, page) {
-    this.b = b; this.o = b.mode === 'page' ? 0 : 1; this.N = b.pages + this.o; this.want = page || b.opened ? clamp(page || b.last, 1, b.pages) + this.o : 1; this.v = { z: 1, x: 0, y: 0 }; this.cache = new Map(); this.old = new Map(); this.busy = new Map(); this.held = []; this.flips = []; this.hi = new Map(); this.s = 0; this.t0 = Date.now(); this.seen = new Set(b.seen?.d === dayKey(new Date()) ? b.seen.l : []); if (b.opened && b.last >= b.pages) b.done ||= b.opened; if (b.opened && !page) for (const n of [b.last - 1, b.last]) if (!b.seen || b.seen.l.includes(n)) this.seen.add(n);
+    this.b = b; this.o = b.mode === 'page' ? 0 : 1; this.N = b.pages + this.o; this.want = page || b.opened ? clamp(page || b.last, 1, b.pages) + this.o : 1; this.v = { z: 1, x: 0, y: 0 }; this.cache = new Map(); this.old = new Map(); this.busy = new Map(); this.held = []; this.flips = []; this.hi = new Map(); this.dim = new Map(); this.wd = new Map(); this.pen = false; this.s = 0; this.t0 = Date.now(); this.seen = new Set(b.seen?.d === dayKey(new Date()) ? b.seen.l : []); if (b.opened && b.last >= b.pages) b.done ||= b.opened; if (b.opened && !page) for (const n of [b.last - 1, b.last]) if (!b.seen || b.seen.l.includes(n)) this.seen.add(n);
     const e = this.el = document.createElement('div'); e.className = 'reader'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', b.title);
-    e.innerHTML = `<div class="rbar"><button class="rb" data-r="close">${ic('left')}<span>Rafa dön</span></button><div class="ttl">${esc(b.title)}</div><div class="zm" role="group" aria-label="Yakınlaştırma"><button class="rb" data-r="out" aria-label="Uzaklaştır">${ic('minus')}</button><button class="rb zv" data-r="fit" aria-label="Sayfaya sığdır" title="Sayfaya sığdır">%100</button><button class="rb" data-r="in" aria-label="Yakınlaştır">${ic('plus')}</button></div><button class="rb opt" data-r="mode"></button><button class="rb" data-r="paper" aria-label="Kâğıt rengi">${ic('sun')}<span></span></button><button class="rb" data-r="mark" aria-label="Bu sayfaya işaret koy">${ic('mark')}</button><button class="rb opt" data-r="full" aria-label="Tam ekran">${ic('full')}</button></div>
+    e.innerHTML = `<div class="rbar"><button class="rb" data-r="close">${ic('left')}<span>Rafa dön</span></button><div class="ttl">${esc(b.title)}</div><div class="zm" role="group" aria-label="Yakınlaştırma"><button class="rb" data-r="out" aria-label="Uzaklaştır">${ic('minus')}</button><button class="rb zv" data-r="fit" aria-label="Sayfaya sığdır" title="Sayfaya sığdır">%100</button><button class="rb" data-r="in" aria-label="Yakınlaştır">${ic('plus')}</button></div><button class="rb opt" data-r="mode"></button><button class="rb opt" data-r="paper" aria-label="Kâğıt rengi">${ic('sun')}<span></span></button><button class="rb" data-r="pen" aria-pressed="false" aria-label="Kalem: sürükleyerek altını çiz" title="Kalem">${ic('pen')}</button><button class="rb" data-r="mark" aria-label="Bu sayfaya işaret koy" title="Sayfayı işaretle">${ic('mark')}</button><button class="rb" data-r="list" aria-pressed="false" aria-label="İçindekiler, sayfalar ve notlar" title="İçindekiler ve notlar">${ic('toc')}</button><button class="rb opt" data-r="full" aria-label="Tam ekran">${ic('full')}</button></div>
     <div class="desk"><div class="view"><div class="stage"><div class="glow"></div><div class="blk bl"></div><div class="blk br"></div><div class="pg L"></div><div class="pg R"></div></div></div><div class="zb" aria-hidden="true"></div></div><canvas class="gl"></canvas>
     <button class="side l" data-r="prev" aria-label="Önceki sayfa">${ic('left')}</button><button class="side r" data-r="next" aria-label="Sonraki sayfa">${ic('right')}</button>
     <div class="rfoot"><output></output><input type="range" min="1" max="${b.pages}" value="1" aria-label="Sayfaya git"><output></output></div>`;
@@ -856,7 +888,7 @@ class Reader {
     const q = Math.min(dp, 3, Math.sqrt(5.5e6 / (this.pw * this.ph))); this.cw = Math.round(this.pw * q); this.ch = Math.round(this.ph * q); this.EW = this.el.clientWidth; this.EH = this.el.clientHeight; this.dy = this.desk.offsetTop; this.gd = Math.min(dp, 3, Math.sqrt(9e6 / (this.EW * this.EH))) * (this.q || 1); this.gl?.size(this.EW, this.EH, this.gd);
     $('[data-r=mode]', this.el).innerHTML = this.single ? ic('two') + '<span>Çift sayfa</span>' : ic('one') + '<span>Tek sayfa</span>';
   }
-  relayout() { if (!this.ready || this.closed) return; this.finish(); const p = this.page(); this.layout(); this.fresh(); this.s = this.of(p); this.view(1, 0, 0); this.land(); }
+  relayout() { if (!this.ready || this.closed) return; this.finish(); this.unsel(); const p = this.page(); this.layout(); this.fresh(); this.s = this.of(p); this.view(1, 0, 0); this.land(); }
   /* Yeni çizimler gelene kadar eskileri ekranda kalır, sayfa boş görünmez. */
   fresh() { this.gen = (this.gen || 0) + 1; this.old = new Map([...[...this.old].filter(([n]) => [this.L, this.Rr].some((e) => +e.dataset.n === n)), ...this.cache]); this.cache.clear(); this.busy.clear(); this.hi.clear(); }
   get max() { return this.single ? this.N - 1 : Math.floor(this.N / 2); }
@@ -872,9 +904,9 @@ class Reader {
   free() { if (!this.moving()) for (const f of this.held.splice(0)) f(); }
   async paintPage(n, w, h, job) {
     if (n <= this.o) return coverCanvas(this.b, w, h);
-    const page = await this.pdf.getPage(n - this.o), v = page.getViewport({ scale: 1 }), c = cvs(w, h), g = c.getContext('2d', { alpha: false }), k = Math.min(w / v.width, h / v.height); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
-    const t = page.render({ canvasContext: g, viewport: page.getViewport({ scale: k, offsetX: (w - v.width * k) / 2, offsetY: (h - v.height * k) / 2 }) }); t.onContinue = (go) => { if (this.dead) return t.cancel(); !job.now && this.moving() ? this.held.push(go) : go(); };
-    await t.promise; page.cleanup(); return toned(c, S.prefs.paper);
+    const page = await this.pdf.getPage(n - this.o), v = page.getViewport({ scale: 1 }), c = cvs(w, h), g = c.getContext('2d', { alpha: false }); this.dim.set(n, [v.width, v.height]); const q = this.geo(n, w, h); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    const t = page.render({ canvasContext: g, viewport: page.getViewport({ scale: q.w / v.width, offsetX: q.x, offsetY: q.y }) }); t.onContinue = (go) => { if (this.dead) return t.cancel(); !job.now && this.moving() ? this.held.push(go) : go(); };
+    await t.promise; page.cleanup(); return this.ink(toned(c, S.prefs.paper), n);
   }
   get(n, now) {
     if (this.cache.has(n)) { const c = this.cache.get(n); this.cache.delete(n); this.cache.set(n, c); return Promise.resolve(c); }
@@ -891,6 +923,7 @@ class Reader {
   }
   async warm() {
     const me = this.wm = (this.wm || 0) + 1, up = (n) => { if (n && this.gl && this.cache.has(n)) this.gl.tex(this.cache.get(n)); };
+    await this.idle(); for (const n of this.sp(this.s)) if (n > this.o) this.words(n);
     for (const d of [0, 1, -1, 2]) { const s = this.s + d; if (s < 0 || s > this.max) continue; for (const n of this.sp(s)) { if (!n) continue; await this.idle(); if (me !== this.wm || this.dead) return; await this.get(n).catch(() => {}); if (Math.abs(d) < 2) { await this.idle(); await frame(); if (me !== this.wm || this.dead) return; up(n); } } }
   }
 
@@ -903,6 +936,7 @@ class Reader {
     if (r < 0) l = r = this.s; const key = l + '|' + r + '|' + this.gen; if (this.bk === key && this.flips.length) return; this.bk = key; this.place(this.L, this.sp(l)[0]); this.place(this.Rr, this.sp(r)[1]);
   }
   leaf(a, b, fwd, o = {}) {
+    this.unsel();
     const f = { a, b, from: fwd ? a : b, t: fwd ? 0 : 1, to: fwd ? 1 : 0, v: 0, age: 0, hard: a === 0 && !o.soft, cor: o.cor || 1, ms: o.ms || 760, drag: !!o.drag }; f.p0 = f.t; f.x = f.w = 0; f.need = [...this.sp(a), ...this.sp(b)].filter(Boolean); f.end = new Promise((ok) => f.ok = ok);
     this.flips.push(f); this.flips.sort((p, q) => p.a - q.a); for (const n of [this.sp(a)[1], this.sp(b)[0]]) if (n && !this.cache.has(n)) this.get(n, true).catch(() => {}); if (!this.raf) { this.last = performance.now(); this.nf = this.lag = 0; this.raf = requestAnimationFrame((n) => this.tick(n)); } return f;
   }
@@ -935,7 +969,7 @@ class Reader {
     if (this.dead) return; this.bk = ''; this.setX(this.shift(this.s)); this.base(); this.edges(this.s); this.free(); if (this.closed) return; this.ui(); if (this.ready) { this.save(); this.warm(); this.sharp(); }
   }
   ui() { this.foot(this.page()); $('[data-r=prev]', this.el).disabled = this.s <= 0; $('[data-r=next]', this.el).disabled = this.s >= this.max; }
-  swap(s) { this.finish(); this.s = s; this.land(); this.stage.animate([{ opacity: .25 }, { opacity: 1 }], { duration: calm.matches ? 1 : 220 }); return Promise.resolve(); }
+  swap(s) { this.finish(); this.unsel(); this.s = s; this.land(); this.stage.animate([{ opacity: .25 }, { opacity: 1 }], { duration: calm.matches ? 1 : 220 }); return Promise.resolve(); }
   /* Uzak bir sayfaya tek yaprakla gider. */
   to(s, ms = 820, o = {}) { s = clamp(s, 0, this.max); if (!this.ready || s === this.s) return Promise.resolve(); if (Math.abs(s - this.s) === 1 && !o.ms) return this.step(s - this.s); this.finish(); if (!this.gl || calm.matches) return this.swap(s); const fwd = s > this.s, f = this.leaf(Math.min(s, this.s), Math.max(s, this.s), fwd, { ms, ...o }); this.s = s; this.ui(); return f.end; }
   /* Bir yaprak çevirir. Önceki yaprak havadayken basılırsa yenisi arkasından kalkar; ters yöne basılırsa havadaki yaprak geri döner. */
@@ -966,7 +1000,7 @@ class Reader {
   view(z, x, y) {
     const v = this.v, was = v.z; v.z = z; v.x = x; v.y = y; this.vw.style.transform = z === 1 && !x && !y ? '' : `translate(${x}px,${y}px) scale(${z})`; this.desk.classList.toggle('zoom', z > 1.001);
     if (was !== z) { const t = `%${Math.round(z * 100)}`; $('.zv', this.el).textContent = t; const b = $('.zb', this.el); b.textContent = t; b.classList.add('on'); clearTimeout(this.bt); this.bt = setTimeout(() => b.classList.remove('on'), 700); $('[data-r=out]', this.el).disabled = z <= 1.001; $('[data-r=in]', this.el).disabled = z >= ZMAX - .01; }
-    if (this.flips.length) this.draw(); clearTimeout(this.sht); if (this.ready) this.sht = setTimeout(() => this.sharp(), 140);
+    if (this.pop) this.setPop(); if (this.flips.length) this.draw(); clearTimeout(this.sht); if (this.ready) this.sht = setTimeout(() => this.sharp(), 140);
   }
   /* px,py: masanın ortasına göre nokta; o nokta parmağın altında sabit kalır */
   at(z, px, py) { const v = this.v, k = z / v.z; return [z, px - (px - v.x) * k, py - (py - v.y) * k]; }
@@ -985,7 +1019,7 @@ class Reader {
   }
 
   /* ----- komutlar ----- */
-  cmd(k) {
+  cmd(k, x) {
     this.act = Date.now();
     if (k === 'close') return this.close(); if (!this.ready) return;
     if (k === 'next' || k === 'prev') {
@@ -995,7 +1029,8 @@ class Reader {
     if (k === 'fit') this.glide([1, 0, 0]);
     if ((k === 'up' || k === 'down') && this.v.z > 1) this.glide(this.fit(this.v.z, this.v.x, this.v.y + (k === 'up' ? 1 : -1) * this.DH * .5), 260);
     if (k === 'mode') { S.prefs.single = !this.single; saveKv('prefs', S.prefs); this.relayout(); if (this.single && !S.prefs.single) toast('Çift sayfa için pencere dar ya da sayfalar yatay.'); }
-    if (k === 'paper') { const l = ['beyaz', 'krem', 'gece']; S.prefs.paper = l[(l.indexOf(S.prefs.paper) + 1) % 3]; saveKv('prefs', S.prefs); this.finish(); this.paper(); this.fresh(); this.land(); }
+    if (k === 'pen') this.setPen(!this.pen); if (k === 'list') this.drawer();
+    if (k === 'paper') { const l = ['beyaz', 'krem', 'gece']; S.prefs.paper = x || l[(l.indexOf(S.prefs.paper) + 1) % 3]; saveKv('prefs', S.prefs); this.finish(); this.paper(); this.fresh(); this.land(); }
     if (k === 'mark') { const m = this.b.marks, ns = this.real(this.s); if (!ns.length) return; const p = ns.at(-1), on = ns.filter((n) => m.includes(n)); if (on.length) this.b.marks = m.filter((n) => !on.includes(n)); else { m.push(p); m.sort((x, y) => x - y); toast(`Sayfa ${p} işaretlendi`); } this.b.mkt = Date.now(); saveBook(this.b); this.foot(this.page()); }
     if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : this.el.requestFullscreen?.().catch(() => {});
   }
@@ -1003,38 +1038,44 @@ class Reader {
 
   /* ----- parmak, fare, izleme dörtgeni ----- */
   pointer() {
-    const d = this.desk, P = new Map(), rel = (e) => { const r = d.getBoundingClientRect(); return [e.clientX - r.left - this.DW / 2, e.clientY - r.top - this.DH / 2]; }; let lastTap = 0, tapT = 0;
+    const d = this.desk, P = new Map(), rel = (e) => { const r = d.getBoundingClientRect(); return [e.clientX - r.left - this.DW / 2, e.clientY - r.top - this.DH / 2]; }; let lastTap = 0, tapT = 0, holdT = 0;
     const two = () => { const [a, b] = [...P.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, l: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; }, soft = (x, m) => Math.abs(x) <= m ? x : Math.sign(x) * (m + (Math.abs(x) - m) * .35);
     d.addEventListener('pointerdown', (e) => {
       if (!this.ready || this.closed || e.button || P.size > 1) return; e.preventDefault(); try { d.setPointerCapture(e.pointerId); } catch {} P.set(e.pointerId, rel(e)); cancelAnimationFrame(this.tw); this.tw = 0; const p = rel(e);
-      if (P.size === 2) { if (this.g?.f) this.drop(this.g.f, false); clearTimeout(tapT); const t = two(); this.g = { k: 'pinch', z: this.v.z, vx: this.v.x, vy: this.v.y, ...t }; return; }
+      clearTimeout(holdT); if (P.size === 2) { if (this.g?.k === 'sel') this.unsel(); if (this.g?.f) this.drop(this.g.f, false); clearTimeout(tapT); const t = two(); this.g = { k: 'pinch', z: this.v.z, vx: this.v.x, vy: this.v.y, ...t }; return; }
       this.g = { k: 'tap', x: p[0], y: p[1], lx: p[0], ly: p[1], t: e.timeStamp, t0: e.timeStamp, vx: 0, vy: 0, h: [[e.timeStamp, ...p]], ox: this.v.x, oy: this.v.y };
+      if (this.flips.length) return; const g = this.g, m = this.pt(...p); if (this.grip(...p)) { g.k = 'sel'; this.pop?.remove(); this.pop = null; return; } g.had = !!(this.sel || this.pop); g.m = m; if (!m) return;
+      if (this.pen || e.pointerType === 'mouse' && this.wordAt(m) >= 0) g.txt = true;
+      else if (e.pointerType !== 'mouse') holdT = setTimeout(() => { if (this.g !== g || g.k !== 'tap' || this.closed) return; g.k = 'sel'; g.long = true; navigator.vibrate?.(12); this.begin(m, !this.words(m.n).l?.length); }, 380);
     });
     d.addEventListener('pointermove', (e) => {
       if (!P.has(e.pointerId) || !this.g) return; const p = rel(e), g = this.g; P.set(e.pointerId, p);
       if (g.k === 'pinch') { if (P.size < 2) return; const t = two(); let z = g.z * t.l / g.l; if (z < 1) z = 1 - (1 - z) * .45; if (z > ZMAX) z = ZMAX * (z / ZMAX) ** .3; const k = z / g.z; this.view(z, t.x - (g.x - g.vx) * k, t.y - (g.y - g.vy) * k); return; }
       const dx = p[0] - g.x, dy = p[1] - g.y; if (!g.h) return; g.h.push([e.timeStamp, ...p]); while (g.h.length > 2 && e.timeStamp - g.h[0][0] > 100) g.h.shift(); const h = g.h[0], dt = Math.max(8, e.timeStamp - h[0]); g.vx = (p[0] - h[1]) / dt; g.vy = (p[1] - h[2]) / dt; g.lx = p[0]; g.ly = p[1]; g.t = e.timeStamp;
       if (g.k === 'tap') {
-        if (Math.hypot(dx, dy) < 8) return; if (this.v.z > 1.001) g.k = 'pan';
+        if (Math.hypot(dx, dy) < (g.txt ? 5 : 8)) return; clearTimeout(holdT); if (g.txt) { g.k = 'sel'; this.begin(g.m, this.pen && !this.words(g.m.n).l?.length); this.extend(...p); return; } if (this.v.z > 1.001) g.k = 'pan';
         else { if (Math.abs(dx) < Math.abs(dy) * .8) return; const f = dx < 0, s = this.s + (f ? 1 : -1); if (s < 0 || s > this.max) { g.k = 'none'; return; } g.k = 'turn'; g.fwd = f; g.x = p[0]; if (this.gl && !calm.matches) { if (this.flips.length) this.finish(); g.f = this.leaf(Math.min(s, this.s), Math.max(s, this.s), f, { drag: true, cor: g.y < 0 ? -1 : 1 }); g.f.goal = f ? .02 : .98; g.old = this.s; this.s = s; } return; }
       }
+      if (g.k === 'sel') return this.extend(...p);
       if (g.k === 'pan') { const [a, b] = this.lim(); this.view(this.v.z, soft(g.ox + dx, a), soft(g.oy + dy, b)); }
       if (g.k === 'turn' && g.f) { const q = clamp((g.fwd ? -1 : 1) * (p[0] - g.x) / (this.pw * (this.single ? 1.05 : 1.75)), 0, 1); g.f.goal = g.fwd ? .02 + q * .98 : .98 - q * .98; }
     });
     const up = (e) => {
       if (!P.delete(e.pointerId) || !this.g) return; const g = this.g, end = e.type === 'pointerup';
       if (g.k === 'pinch') { if (P.size) { const p = [...P.values()][0]; this.glide(this.fit(this.v.z, this.v.x, this.v.y), 220); this.g = { k: 'none', x: p[0], y: p[1] }; } else this.g = null; if (!P.size) this.glide(this.fit(this.v.z, this.v.x, this.v.y), 220); return; }
-      if (P.size) return; this.g = null; const still = e.timeStamp - g.t > 90;
+      clearTimeout(holdT); if (P.size) return; this.g = null; if (g.k === 'sel') { this.free(); return end ? this.chosen() : this.unsel(); } const still = e.timeStamp - g.t > 90;
       if (g.k === 'turn') { const dir = g.fwd ? -1 : 1, fast = !still && g.vx * dir > .35 || e.timeStamp - g.t0 < 320 && (g.lx - g.x) * dir > 40 && g.vx * dir > 0, slow = !still && g.vx * dir < -.2; if (g.f) { const q = g.fwd ? g.f.goal : 1 - g.f.goal; this.drop(g.f, end && !slow && (q > .33 || fast)); } else if (end && fast) this.step(g.fwd ? 1 : -1); }
       else if (g.k === 'pan') {
         const [a, b] = this.lim(), ox = g.ox + (g.lx - g.x); if (end && Math.abs(ox) > a + 90 && this.s - Math.sign(ox) >= 0 && this.s - Math.sign(ox) <= this.max) return this.cmd(ox > 0 ? 'prev' : 'next');
         if (Math.abs(this.v.x) > a || Math.abs(this.v.y) > b) this.glide(this.fit(this.v.z, this.v.x, this.v.y), 260); else if (!still && Math.hypot(g.vx, g.vy) > .1) this.coast(g.vx, g.vy); else this.free();
       } else if (g.k === 'tap' && end) {
+        if (g.had) { this.unsel(); return this.free(); } const hit = this.noteAt(g.x, g.y); if (hit) { lastTap = 0; this.free(); return this.bubble(hit.id); } if (this.drw && innerWidth <= 820) { this.undraw(); return this.free(); }
         const side = this.v.z > 1.001 ? 0 : Math.abs(g.x) < this.DW * .17 ? 0 : Math.sign(g.x), twice = e.timeStamp - lastTap < 320 && Math.hypot(g.x - this.tapX, g.y - this.tapY) < 40; this.tapX = g.x; this.tapY = g.y;
         if (side) { lastTap = 0; this.cmd(side > 0 ? 'next' : 'prev'); } else if (twice) { lastTap = 0; clearTimeout(tapT); this.glide(this.v.z > 1.001 ? [1, 0, 0] : this.fit(...this.at(2.2, g.x, g.y)), 340); } else { lastTap = e.timeStamp; if (touch) tapT = setTimeout(() => this.el.classList.toggle('quiet'), 330); this.free(); }
       } else this.free();
     };
     d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+    d.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || P.size || !this.ready || this.moving()) return; const p = rel(e), c = this.noteAt(...p) ? 'pointer' : this.wordAt(this.pt(...p)) >= 0 ? 'text' : ''; if (c !== this.cur) d.style.cursor = this.cur = c; });
     let wx = 0, wt = 0, lock = 0; d.addEventListener('wheel', (e) => {
       e.preventDefault(); if (!this.ready || this.closed || this.g) return; this.act = Date.now(); const u = e.deltaMode ? 16 : 1, dx = e.deltaX * u, dy = e.deltaY * u, now = performance.now(); if (this.tw) { cancelAnimationFrame(this.tw); this.tw = 0; }
       if (e.ctrlKey || e.metaKey) { const [px, py] = rel(e), z = clamp(this.v.z * Math.exp(-clamp(dy, -40, 40) * .011), 1, ZMAX); this.view(...this.fit(...this.at(z, px, py))); lock = now + 250; return; }
@@ -1066,7 +1107,7 @@ class Reader {
   flyer(to) { const i = this.flyEl = document.createElement('div'); i.className = 'fly'; i.style.cssText = `width:${to.w}px;height:${to.h}px;background-color:${this.b.color}`; const m = new Image(); m.src = this.b.cover; m.alt = ''; i.append(m); document.body.append(i); return i; }
   move(i, a, b, ms, k = b) { const m = (q) => `translate(${q.x}px,${q.y}px) scale(${q.w / k.w},${q.h / k.h})`; i.style.transform = m(b); if (calm.matches) return Promise.resolve(); const at = (e, up) => ({ x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e - up, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e }), arc = Math.min(36, Math.abs(a.y - b.y) * .12 + 10), n = 24, fr = Array.from({ length: n + 1 }, (_, k) => { const x = k / n, e = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; return { transform: m(at(e, Math.sin(x * Math.PI) * arc)) }; }); return i.animate(fr, { duration: ms }).finished.catch(() => {}); }
   async close(fail) {
-    if (this.closed) return; const was = this.ready; if (this.flips.length) this.finish(); this.closed = true; this.g = null; cancelAnimationFrame(this.tw); this.tw = 0; for (const t of ['qt', 'dt', 'st', 'rt', 'sht', 'bt']) clearTimeout(this[t]); this.ro.disconnect(); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    if (this.closed) return; const was = this.ready; this.unsel(); if (this.drw) { this.eye?.disconnect(); this.drw.classList.remove('on'); this.drw = this.drwNotes = null; } if (this.flips.length) this.finish(); this.closed = true; this.g = null; cancelAnimationFrame(this.tw); this.tw = 0; for (const t of ['qt', 'dt', 'st', 'rt', 'sht', 'bt']) clearTimeout(this[t]); this.ro.disconnect(); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
     if (was) { clearInterval(this.tm); this.measure(); flushStat(); saveBook(this.b); } const id = this.b.id;
     if (was && !fail && !calm.matches) {
       if (this.v.z > 1) { this.ready = false; this.glide([1, 0, 0], 180); await pause(190); } this.ready = true;
@@ -1092,6 +1133,228 @@ async function openBook(id, el, page) {
   if (el) { const r = ($('.front', el) || $('img', el) || el).getBoundingClientRect(); from = { x: r.x, y: r.y, w: r.width, h: r.height }; if (el.classList.contains('book')) src = el; }
   R = new Reader(b, page); R.open(from, src);
 }
+
+/* ---------- notlar: veri ---------- */
+/* Kitabın notes alanı: { id, p sayfa, q alıntı, c renk, n not, r [[x,y,en,boy]…] sayfaya oranla, t eklendi, m değişti }. Silinen notta yalnızca { id, m, d:1 } kalır; yoksa diğer cihaz onu geri getirir. */
+const HL = [['Sarı', '#ffe169', '#d99a00', [104, 82, 14]], ['Yeşil', '#a9e8a0', '#2f9e44', [30, 92, 42]], ['Mavi', '#a5d2ff', '#2c6fd6', [28, 74, 128]], ['Pembe', '#ffbdd4', '#d6457f', [120, 40, 76]]];
+const n0 = (v) => Math.max(0, +v || 0), f4 = (v) => Math.round(clamp(+v || 0, 0, 1) * 1e4) / 1e4;
+function cleanNote(x, pages) {
+  if (!x || !/^n[a-z0-9]{6,30}$/.test(x.id)) return null; if (x.d) return { id: x.id, m: n0(x.m), d: 1 };
+  const p = Math.round(n0(x.p)); if (!p || p > pages) return null;
+  return { id: x.id, p, q: String(x.q ?? '').slice(0, 4000), c: clamp(Math.round(n0(x.c)), 0, 3), n: String(x.n ?? '').slice(0, 12000), r: (Array.isArray(x.r) ? x.r : []).filter((k) => Array.isArray(k) && k.length === 4).slice(0, 90).map((k) => k.map(f4)), t: n0(x.t), m: n0(x.m) };
+}
+const byId = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+const cleanNotes = (l, pages) => { const o = (Array.isArray(l) ? l : []).map((x) => cleanNote(x, pages)).filter(Boolean).sort(byId); return o.length ? o : undefined; };
+/* İki cihazın notları tek tek birleşir; aynı notta son değişen kazanır. Sonuç iki yönde de aynıdır. */
+function joinNotes(a, b) {
+  const m = new Map((a || []).map((x) => [x.id, x])); for (const x of b || []) { const y = m.get(x.id); if (!y || x.m > y.m || x.m === y.m && JSON.stringify(x) > JSON.stringify(y)) m.set(x.id, x); }
+  return m.size ? [...m.values()].sort(byId) : undefined;
+}
+const topOf = (x) => x.r?.[0]?.[1] ?? 0, notesOf = (b) => (b.notes || []).filter((x) => !x.d).sort((x, y) => x.p - y.p || topOf(x) - topOf(y) || x.t - y.t);
+const noteBy = (b, id) => (b.notes || []).find((x) => x.id === id && !x.d);
+function addNote(b, x) { const t = Date.now(), n = cleanNote({ q: '', n: '', c: S.prefs.pen || 0, r: [], ...x, id: 'n' + t.toString(36) + Math.random().toString(36).slice(2, 8), t, m: t }, b.pages); b.notes = joinNotes(b.notes, [n]); saveBook(b); return n; }
+function setNote(b, id, o) { const x = noteBy(b, id); if (!x) return; const n = cleanNote({ ...x, ...o, m: Math.max(Date.now(), x.m + 1) }, b.pages); b.notes = b.notes.map((y) => y.id === id ? n : y); saveBook(b); if (R?.b === b) R.inked(n.p || x.p); return n; }
+const delNote = (b, id) => setNote(b, id, { d: 1 });
+const cite = (b, x) => `${[b.author, b.title].filter(Boolean).join(', ')}, s. ${x.p}`;
+async function copyText(t, m) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; (document.querySelector('dialog[open]') || document.body).append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); if (!ok) return toast('Kopyalanamadı.'); } toast(m); }
+
+/* ---------- sayfadaki sözcükler ---------- */
+let ruler; const FIX = { ð: 'ğ', þ: 'ş', ý: 'ı', Ð: 'Ğ', Þ: 'Ş', Ý: 'İ' };
+/* PDF'in yazı katmanından sözcükler: { s, x, y, w, h, l satır }, ölçüler sayfaya oranla. Eski Türkçe yazı tiplerinde bozuk gelen harfler düzeltilir. */
+async function wordsOf(page) {
+  const v = page.getViewport({ scale: 1 }), tc = await page.getTextContent(), out = [], g = ruler ||= cvs(1, 1).getContext('2d'); let prev = null, gap = true, line = -1, base = NaN;
+  const old = tc.items.some((t) => /[ðþÐÞ]/.test(t.str || ''));
+  for (const t of tc.items) {
+    if (typeof t.str !== 'string') continue; const m = pdfjsLib.Util.transform(v.transform, t.transform), fh = Math.hypot(m[2], m[3]); if (!t.str.trim()) { if (t.str || t.hasEOL) gap = true; continue; } if (!fh || Math.abs(m[1]) > Math.abs(m[0]) * .1) continue;
+    const s = (old ? t.str.replace(/[ðþýÐÞÝ]/g, (c) => FIX[c]) : t.str).normalize('NFC').replace(/\u00ad/g, ''); g.font = '32px serif'; const all = g.measureText(s).width || 1, k = t.width / all;
+    if (!(Math.abs(m[5] - base) < fh * .55) || prev && m[4] < prev.x0 + prev.w0 - fh * 3) { line++; base = m[5]; prev = null; gap = true; }
+    for (const q of s.matchAll(/\S+|\s+/g)) {
+      if (!q[0].trim()) { gap = true; continue; } const x = m[4] + g.measureText(s.slice(0, q.index)).width * k, w = g.measureText(q[0]).width * k;
+      if (!gap && prev && x - prev.x0 - prev.w0 < fh * .22) { prev.s += q[0]; prev.w0 = x + w - prev.x0; prev.w = prev.w0 / v.width; } else { prev = { s: q[0], x0: x, w0: w, x: x / v.width, y: (m[5] - fh * .86) / v.height, w: w / v.width, h: fh * 1.12 / v.height, l: line }; out.push(prev); } gap = false;
+    }
+    if (t.hasEOL) gap = true;
+  }
+  return out.filter((w) => w.x > -.02 && w.x < 1 && w.y > -.02 && w.y < 1);
+}
+const joinWords = (l) => { let s = ''; l.forEach((w, i) => { const p = l[i - 1]; if (p && p.l !== w.l && /[^\s-][-¬]$/.test(s) && /^\p{Ll}/u.test(w.s)) s = s.slice(0, -1) + w.s; else s += (i ? ' ' : '') + w.s; }); return s; };
+const lineRects = (l) => { const o = []; let q = null; for (const w of l) { if (q && q.l === w.l) { const x = Math.min(q.x, w.x), y = Math.min(q.y, w.y); q.w = Math.max(q.x + q.w, w.x + w.w) - x; q.h = Math.max(q.y + q.h, w.y + w.h) - y; q.x = x; q.y = y; } else o.push(q = { ...w }); } return o.map((k) => [k.x, k.y, k.w, k.h].map(f4)); };
+
+/* ---------- okuyucuda işaretleme ---------- */
+Object.assign(Reader.prototype, {
+  /* Sayfanın, w×h kutu içinde kapladığı yer */
+  geo(n, w, h) { const [a, b] = this.dim.get(n) || [this.b.par, 1], k = Math.min(w / a, h / b); return { x: (w - a * k) / 2, y: (h - b * k) / 2, w: a * k, h: b * k }; },
+  words(n) {
+    let w = this.wd.get(n); if (w) return w; w = { l: null }; this.wd.set(n, w); if (this.wd.size > 24) this.wd.delete(this.wd.keys().next().value);
+    w.p = this.pdf.getPage(n - this.o).then(async (p) => { const v = p.getViewport({ scale: 1 }); this.dim.set(n, [v.width, v.height]); w.l = await wordsOf(p); }).catch(() => { w.l = []; }); return w;
+  },
+  ink(c, n, only) {
+    const p = n - this.o, l = only || notesOf(this.b).filter((x) => x.p === p); if (!l.length || p < 1) return c; const g = c.getContext('2d'), W = c.width, q = this.geo(n, W, c.height), night = S.prefs.paper === 'gece'; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+    for (const x of l) {
+      const [, a, b, d] = HL[x.c], box = x.r.map(([rx, ry, rw, rh]) => [q.x + rx * q.w - W * .003, q.y + ry * q.h, rw * q.w + W * .006, rh * q.h]);
+      /* Satırlar üst üste binse de koyulaşmasın diye tek parça boyanır. */
+      g.globalCompositeOperation = night ? 'lighten' : 'multiply'; g.fillStyle = night ? `rgb(${d})` : a; g.beginPath(); for (const [X, Y, w, h] of box) g.roundRect(X, Y, w, h, Math.min(h * .22, W * .006)); g.fill();
+      for (const [X, Y, w, h] of box) { if (h < q.h * .09) { g.globalCompositeOperation = 'source-over'; g.fillStyle = b; g.globalAlpha = night ? .9 : .75; g.fillRect(X + W * .002, Y + h - Math.max(1, W * .0022), w - W * .004, Math.max(1, W * .0022)); g.globalAlpha = 1; } }
+      if (x.n) { const [cx, cy, r] = this.dot(x, q, W); g.globalCompositeOperation = 'source-over'; g.fillStyle = b; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.strokeStyle = night ? '#1b1b1b' : '#fff'; g.lineWidth = r * .22; g.stroke(); g.lineCap = 'round'; g.beginPath(); for (const [i, z] of [[-.28, .42], [.05, .42], [.38, .1]]) { g.moveTo(cx - r * .42, cy + r * i); g.lineTo(cx + r * z, cy + r * i); } g.stroke(); }
+    }
+    g.restore(); return c;
+  },
+  dot(x, q, W) { const r = W * .0165, k = x.r[0]; return [q.x + q.w - r * 2.1, k ? q.y + (k[1] + Math.min(k[3], .03) / 2) * q.h : q.y + r * 2.4, r]; },
+  /* Değişen sayfayı yeniden çizer; yenisi gelene kadar eskisi durur. */
+  async inked(p) {
+    if (this.dead || !this.ready) return; this.drwNotes?.(); if (!p) { this.fresh(); if (!this.moving()) this.land(); return; }
+    const n = p + this.o, gen = this.gen, me = (this.ik ||= new Map()).get(n) + 1 || 1, h = this.hi.get(n); this.ik.set(n, me); const ok = () => !this.dead && gen === this.gen && this.ik.get(n) === me;
+    if (this.cache.has(n)) { const c = await this.paintPage(n, this.cw, this.ch, { now: true }).catch(() => null); if (!c || !ok()) return; this.gl?.drop(this.cache.get(n)); this.cache.set(n, c); }
+    if (h) { const c = await this.paintPage(n, h.c.width, h.c.height, { now: true }).catch(() => null); if (!c || !ok()) return; if (this.hi.get(n) === h) this.hi.set(n, { c, k: h.k }); }
+    for (const e of [this.L, this.Rr]) if (+e.dataset.n === n) this.place(e, n);
+  },
+  inkNow(x) { const n = x.p + this.o, h = this.hi.get(n), c = this.cache.get(n); if (h) this.ink(h.c, n, [x]); if (c) { this.ink(c, n, [x]); this.gl?.drop(c); } this.drwNotes?.(); },
+
+  /* masa noktası <-> sayfa oranı */
+  pt(px, py) {
+    const v = this.v, X = (px - v.x) / v.z + this.DW / 2 - this.sx - (this.sh || 0), Y = (py - v.y) / v.z + this.DH / 2 - this.sy, left = !this.single && X < this.pw, e = left ? this.L : this.Rr, n = +e.dataset.n; if (n <= this.o || X < 0 || X > this.x0 + this.pw || Y < 0 || Y > this.ph) return null;
+    const q = this.geo(n, this.pw, this.ph); return { n, x: (X - (left ? 0 : this.x0) - q.x) / q.w, y: (Y - q.y) / q.h };
+  },
+  on(n, x, y) { const q = this.geo(n, this.pw, this.ph), ox = !this.single && +this.L.dataset.n === n ? 0 : this.x0; return [ox + q.x + x * q.w, q.y + y * q.h]; },
+  out(X, Y) { const v = this.v; return [(X + this.sx + (this.sh || 0) - this.DW / 2) * v.z + v.x, (Y + this.sy - this.DH / 2) * v.z + v.y]; },
+  wordAt(p, near) {
+    if (!p) return -1; const l = this.words(p.n).l; if (!l?.length) return -1; const as = (this.dim.get(p.n) || [1, 1]), r = as[0] / as[1]; let best = -1, bd = near ? Infinity : .006;
+    l.forEach((w, i) => { const dx = Math.max(w.x - p.x, 0, p.x - w.x - w.w) * r, dy = Math.max(w.y - p.y, 0, p.y - w.y - w.h) * (near ? 2.5 : 1), d = Math.hypot(dx, dy); if (d < bd) { bd = d; best = i; } }); return best;
+  },
+  noteAt(px, py) {
+    const p = this.pt(px, py); if (!p) return null; const q = this.geo(p.n, this.pw, this.ph), t = (touch ? 9 : 3) / this.v.z, X = q.x + p.x * q.w, Y = q.y + p.y * q.h;
+    return notesOf(this.b).filter((x) => x.p === p.n - this.o).findLast((x) => { if (x.n) { const [cx, cy, r] = this.dot(x, q, this.pw); if (Math.hypot(X - cx, Y - cy) < r + t) return true; } return x.r.some(([a, b, w, h]) => X > q.x + a * q.w - 2 && X < q.x + (a + w) * q.w + 2 && Y > q.y + b * q.h - 1 && Y < q.y + (b + h) * q.h + 1); }) || null;
+  },
+
+  /* ----- seçim ----- */
+  begin(p, area) { this.unsel(); const i = area ? -1 : this.wordAt(p, true); this.sel = i >= 0 ? { n: p.n, a: i, b: i } : { n: p.n, box: [p.x, p.y, p.x, p.y] }; this.drawSel(); this.desk.classList.add('sel'); },
+  extend(px, py) { const s = this.sel; if (!s) return; let p = this.pt(px, py); if (!p || p.n !== s.n) { const [ax, ay] = this.out(...this.on(s.n, 0, 0)), [bx, by] = this.out(...this.on(s.n, 1, 1)); p = { n: s.n, x: clamp((px - ax) / (bx - ax), 0, 1), y: clamp((py - ay) / (by - ay), 0, 1) }; } if (s.box) { s.box[2] = clamp(p.x, 0, 1); s.box[3] = clamp(p.y, 0, 1); } else { const i = this.wordAt(p, true); if (i === s.b) return; s.b = i; } this.drawSel(); },
+  range2() { const s = this.sel; return this.words(s.n).l.slice(Math.min(s.a, s.b), Math.max(s.a, s.b) + 1); },
+  rects() { const s = this.sel; if (!s.box) return lineRects(this.range2()); const [a, b, c, d] = s.box; return [[Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b)].map(f4)]; },
+  drawSel() {
+    let o = $('.ov', this.stage); if (!o) { o = document.createElement('div'); o.className = 'ov'; this.stage.append(o); } const s = this.sel, l = this.rects(), q = this.geo(s.n, this.pw, this.ph);
+    o.innerHTML = l.map(([x, y, w, h]) => { const [X, Y] = this.on(s.n, x, y); return `<i style="left:${X}px;top:${Y}px;width:${w * q.w}px;height:${h * q.h}px"></i>`; }).join('') + (touch && !s.box ? [[l[0], 0], [l.at(-1), 1]].map(([k, e]) => { const [X, Y] = this.on(s.n, k[0] + (e ? k[2] : 0), k[1]); return `<b class="${e ? 'e' : 's'}" style="left:${X}px;top:${Y}px;height:${k[3] * q.h}px"></b>`; }).join('') : '');
+  },
+  /* Telefonda seçimin iki ucundaki tutamaklar */
+  grip(px, py) { const s = this.sel; if (!s || s.box || !touch) return false; const l = this.rects(), lo = Math.min(s.a, s.b), hi = Math.max(s.a, s.b); for (const [k, e] of [[l.at(-1), 1], [l[0], 0]]) { const [x, y] = this.out(...this.on(s.n, k[0] + (e ? k[2] : 0), k[1] + (e ? k[3] : 0))); if (Math.hypot(px - x, py - y - (e ? 8 : -8)) < 30) { s.a = e ? lo : hi; s.b = e ? hi : lo; return true; } } return false; },
+  unsel() { const had = this.sel || this.pop; this.sel = null; $('.ov', this.stage)?.remove(); this.pop?.remove(); this.pop = null; this.desk.classList.remove('sel'); return !!had; },
+  chosen() {
+    const s = this.sel; if (!s) return; if (s.box) { const [r] = this.rects(); if (r[2] < .02 || r[3] < .008) return this.unsel(); }
+    if (this.pen) return this.make(S.prefs.pen || 0); this.bubble();
+  },
+  make(c) { const s = this.sel; if (!s) return; const x = addNote(this.b, { p: s.n - this.o, c, r: this.rects(), q: s.box ? '' : joinWords(this.range2()) }); this.unsel(); this.inkNow(x); this.bubble(x.id); return x; },
+  /* Seçimin ya da işaretin yanında açılan küçük çubuk */
+  bubble(id) {
+    this.pop?.remove(); const x = id && noteBy(this.b, id), e = this.pop = document.createElement('div'); e.className = 'pop'; e.dataset.id = id || ''; e.setAttribute('role', 'toolbar'); e.setAttribute('aria-label', 'İşaretle');
+    const txt = x ? x.q : !this.sel.box; e.innerHTML = `${x?.n ? `<p>${esc(x.n)}</p>` : ''}<div>${HL.map(([n, a, b], i) => `<button class="hc" data-c="${i}" aria-label="${n}" title="${n}" aria-pressed="${x?.c === i}" style="--a:${a};--b:${b}"><i></i></button>`).join('')}<span></span><button class="hb2" data-k="note">${ic('note')}Not</button>${txt ? `<button class="hb2" data-k="copy">${ic('copy')}Kopyala</button>` : ''}${x ? `<button class="hb2" data-k="del">${ic('bin')}Sil</button>` : ''}</div>`;
+    e.onclick = (v) => {
+      const t = v.target.closest('button'); if (!t) return; const k = t.dataset.k, cur = id && noteBy(this.b, id);
+      if (t.dataset.c) { const c = +t.dataset.c; S.prefs.pen = c; saveKv('prefs', S.prefs); if (cur) { setNote(this.b, id, { c }); this.unsel(); } else { this.make(c); this.unsel(); } }
+      if (k === 'copy') { const q = cur ? cur.q : joinWords(this.range2()); copyText(`"${q}" (${cite(this.b, { p: cur ? cur.p : this.sel.n - this.o })})`, 'Kaynağıyla birlikte kopyalandı'); this.unsel(); }
+      if (k === 'note') { const y = cur || this.make(S.prefs.pen || 0), fresh = !cur; this.unsel(); noteDlg(this.b, y.id, fresh); }
+      if (k === 'del') { if (cur?.n && !t.dataset.sure) { t.dataset.sure = 1; t.classList.add('sure'); t.lastChild.textContent = 'Notla birlikte sil?'; this.setPop(); return; } delNote(this.b, id); this.unsel(); toast('İşaret silindi'); }
+    };
+    this.el.append(e); this.setPop(); e.animate([{ opacity: 0, transform: 'translateY(6px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: calm.matches ? 1 : 180, easing: EASE });
+  },
+  setPop() {
+    const e = this.pop; if (!e) return; const x = e.dataset.id && noteBy(this.b, e.dataset.id), n = x ? x.p + this.o : this.sel?.n, l = x ? x.r.length ? x.r : [[.88, .01, .1, .05]] : this.sel ? this.rects() : null; if (!l) return;
+    const a = [Math.min(...l.map((k) => k[0])), Math.min(...l.map((k) => k[1]))], b = [Math.max(...l.map((k) => k[0] + k[2])), Math.max(...l.map((k) => k[1] + k[3]))], [x1, y1] = this.out(...this.on(n, ...a)), [x2, y2] = this.out(...this.on(n, ...b)), w = e.offsetWidth, h = e.offsetHeight, W = this.DW, H = this.DH;
+    let y = y1 + H / 2 - h - 16; if (y < 6) y = y2 + H / 2 + 20; if (y > H - h - 6) y = clamp((y1 + y2) / 2 + H / 2 - h / 2, 6, H - h - 6); e.style.left = clamp((x1 + x2) / 2 + W / 2 - w / 2, 8, W - w - 8) + 'px'; e.style.top = this.dy + y + 'px';
+  },
+  setPen(on) { this.pen = on; $('[data-r=pen]', this.el).setAttribute('aria-pressed', on); this.desk.classList.toggle('pen', on); this.unsel(); if (on) toast(this.words(this.page()).l?.length ? 'Kalem açık. Yazının üzerinde sürükle, altı çizilsin.' : 'Kalem açık. Sayfada sürükle, seçtiğin yer işaretlensin.'); },
+
+  /* ----- yan bölme: içindekiler, sayfalar, notlar ----- */
+  drawer(tab) {
+    if (this.drw && !tab) return this.undraw(); this.unsel(); this.tab = tab || this.tab || 'toc'; let e = this.drw; if (!e && innerWidth > 1000 && this.v.z <= 1.001) this.aside(true);
+    if (!e) {
+      e = this.drw = document.createElement('aside'); e.className = 'drw'; e.setAttribute('aria-label', 'Kitabın bölümleri'); this.el.append(e); $('[data-r=list]', this.el).setAttribute('aria-pressed', true); requestAnimationFrame(() => e.classList.add('on'));
+      e.onclick = (v) => {
+        const t = v.target.closest('button'); if (!t) return; const d = t.dataset; if (d.t) return this.drawer(d.t); if (d.x) return this.undraw(); if (d.paper) { S.prefs.paper = d.paper; this.cmd('paper', d.paper); $$('[data-paper]', e).forEach((x) => x.setAttribute('aria-pressed', x === t)); return; }
+        if (d.edit) return noteDlg(this.b, d.edit); if (d.add) { const x = addNote(this.b, { p: Math.max(1, this.page() - this.o) }); return noteDlg(this.b, x.id, true, true); }
+        if (d.go) { if (innerWidth <= 820) this.undraw(); this.goto(+d.go + this.o); }
+      };
+    }
+    const T = this.tab; e.innerHTML = `<header><div class="seg" role="group" aria-label="Bölme">${[['toc', 'İçindekiler'], ['pages', 'Sayfalar'], ['notes', 'Notlar']].map(([k, n]) => `<button data-t="${k}" aria-pressed="${T === k}">${n}</button>`).join('')}</div><button class="sx" data-x="1" aria-label="Bölmeyi kapat">${ic('x')}</button></header><div class="dbody"></div><footer><span>Kâğıt</span>${[['beyaz', 'Beyaz'], ['krem', 'Krem'], ['gece', 'Gece']].map(([k, n]) => `<button class="pp ${k}" data-paper="${k}" aria-pressed="${S.prefs.paper === k}">${n}</button>`).join('')}</footer>`;
+    this.eye?.disconnect(); this.eye = this.drwNotes = null; const B = $('.dbody', e); T === 'toc' ? this.drwToc(B) : T === 'pages' ? this.drwPages(B) : (this.drwNotes = () => this.drwList(B))(); $(`[data-t=${T}]`, e).focus({ preventScroll: true });
+  },
+  /* Geniş ekranda bölme açılınca kitap yana kayar, sayfanın üstü kapanmaz. */
+  aside(on) {
+    if (this.el.classList.contains('wide') === on) return; const r = () => [this.sx + this.pw * (this.single ? .5 : 1), this.sy + this.ph / 2, this.ph, this.DW / 2, this.DH / 2], a = r(); this.el.classList.toggle('wide', on); this.relayout(); const b = r(), k = a[2] / b[2]; if (calm.matches) return;
+    this.vw.animate([{ transform: `translate(${a[0] - b[3] - (b[0] - b[3]) * k}px,${a[1] - b[4] - (b[1] - b[4]) * k}px) scale(${k})` }, { transform: 'none' }], { duration: 420, easing: EASE });
+  },
+  undraw() { const e = this.drw; if (!e) return false; this.aside(false); this.drw = this.drwNotes = null; this.eye?.disconnect(); $('[data-r=list]', this.el).setAttribute('aria-pressed', false); e.classList.remove('on'); setTimeout(() => e.remove(), calm.matches ? 1 : 420); $('[data-r=list]', this.el).focus({ preventScroll: true }); return true; },
+  async toc() {
+    if (this.tocs) return this.tocs; const out = [], pdf = this.pdf, walk = (l, d) => { for (const x of l || []) { if (out.length > 1500) return; out.push({ t: (x.title || '').replace(/[\u0000-\u001f]+/g, ' ').trim(), d, dest: x.dest }); walk(x.items, d + 1); } }; walk(await pdf.getOutline().catch(() => null), 0);
+    await Promise.all(out.map(async (x) => { try { const a = typeof x.dest === 'string' ? await pdf.getDestination(x.dest) : x.dest, r = a?.[0]; x.p = typeof r === 'object' && r ? await pdf.getPageIndex(r) + 1 : Number.isInteger(r) ? r + 1 : 0; } catch { x.p = 0; } })); return this.tocs = out.filter((x) => x.t && x.p);
+  },
+  async drwToc(B) {
+    B.innerHTML = '<div class="load"></div>'; const l = await this.toc(); if (!B.isConnected || this.tab !== 'toc') return; if (!l.length) { B.innerHTML = '<p class="nil">Bu PDF\'in içinde hazır bir içindekiler listesi yok. Sayfalar bölümünden küçük resimlerle gezebilirsin.</p><button class="btn soft2" data-t="pages">Sayfaları göster</button>'; return; }
+    const p = Math.max(1, this.page() - this.o), at = l.findLastIndex((x) => x.p <= p); B.innerHTML = `<ol class="toc">${l.map((x, i) => `<li><button data-go="${x.p}" ${i === at ? 'aria-current="true"' : ''} style="--d:${Math.min(x.d, 4)}"><span>${esc(x.t)}</span><small>${x.p}</small></button></li>`).join('')}</ol>`; $('[aria-current]', B)?.scrollIntoView({ block: 'center' });
+  },
+  drwPages(B) {
+    const N = this.b.pages, now = this.real(this.s), marks = new Set(this.b.marks), has = new Set(notesOf(this.b).map((x) => x.p)); B.innerHTML = `<div class="ths" style="--ar:${this.b.par}">${Array.from({ length: N }, (_, i) => `<button data-go="${i + 1}" aria-label="Sayfa ${i + 1}" ${now.includes(i + 1) ? 'aria-current="true"' : ''}><span></span><small>${i + 1}${marks.has(i + 1) ? ic('mark') : ''}${has.has(i + 1) ? ic('note') : ''}</small></button>`).join('')}</div>`; $('[aria-current]', B)?.scrollIntoView({ block: 'center' });
+    const want = new Set(); let run = false; const go = async () => { if (run) return; run = true; while (want.size && this.drw && B.isConnected && !this.dead) { const e = want.values().next().value; want.delete(e); await this.idle(); const c = await drawPage(this.pdf, +e.dataset.go, 116 * Math.min(2, devicePixelRatio || 1)).catch(() => null); if (c && e.dataset.in) { $('span', e).replaceChildren(c); c.animate([{ opacity: 0 }, { opacity: 1 }], 200); } } run = false; };
+    this.eye = new IntersectionObserver((l) => { for (const x of l) { const e = x.target; if (x.isIntersecting) { e.dataset.in = 1; if (!$('canvas', e)) want.add(e); } else { delete e.dataset.in; want.delete(e); $('span', e).replaceChildren(); } } go(); }, { root: B, rootMargin: '300px' }); for (const e of $$('.ths button', B)) this.eye.observe(e);
+  },
+  drwList(B) {
+    const l = notesOf(this.b), m = this.b.marks; B.innerHTML = `<button class="btn soft2" data-add="1">${ic('note')}Bu sayfaya not ekle</button>${m.length ? `<h3>İşaretli sayfalar</h3><div class="bm">${m.map((p) => `<button data-go="${p}">${ic('mark')}${p}</button>`).join('')}</div>` : ''}<h3>${l.length ? `${l.length} not ve alıntı` : 'Notlar'}</h3>${l.length ? l.map((x) => `<div class="nt" style="--b:${HL[x.c][2]};--a:${HL[x.c][1]}"><button data-go="${x.p}">${noteBody(x)}<small>Sayfa ${x.p}</small></button><button class="ned" data-edit="${x.id}" aria-label="Notu düzenle">${ic('pen')}</button></div>`).join('') : `<p class="nil">${touch ? 'Yazının üzerine basılı tut, sonra parmağını sürükle.' : 'Yazıyı fareyle seç, çıkan renklerden birine tıkla.'} Taranmış sayfada üstteki kalemi aç.</p>`}`;
+  }
+});
+const noteBody = (x) => `${x.q ? `<q>${esc(x.q)}</q>` : x.r?.length ? '<em>Sayfada işaretlenen bölüm</em>' : ''}${x.n ? `<p>${esc(x.n)}</p>` : ''}`;
+
+/* ---------- not yazma penceresi ---------- */
+function noteDlg(b, id, fresh, bare) {
+  const x = noteBy(b, id); if (!x) return; let c = x.c, kept = false; const d = modal(`<h2>${x.n ? 'Notu düzenle' : 'Not yaz'}</h2><p>${esc(b.title)} · Sayfa ${x.p}</p>${x.q ? `<blockquote class="nq">${esc(x.q)}</blockquote>` : ''}<label class="field">Notun<textarea rows="5" placeholder="Buraya yaz"></textarea></label><div class="hcs" role="group" aria-label="Renk">${HL.map(([n, a, q], i) => `<button class="hc" type="button" data-c="${i}" aria-label="${n}" aria-pressed="${c === i}" style="--a:${a};--b:${q}"><i></i></button>`).join('')}</div><div class="acts">${fresh ? '' : '<button class="btn danger" data-del style="margin-right:auto">Sil</button>'}<button class="btn ghost" data-x>Vazgeç</button><button class="btn" data-ok>Kaydet</button></div>`, 'small note'), t = $('textarea', d); t.value = x.n; t.focus(); t.setSelectionRange(x.n.length, x.n.length);
+  const show = () => { $('.nq', d)?.style.setProperty('--b', HL[c][2]); }; show();
+  const again = () => { if ($('#nts')) drawNotes(); };
+  d.addEventListener('close', () => { if (bare && !kept) delNote(b, id); });
+  $('.hcs', d).onclick = (e) => { const k = e.target.closest('[data-c]'); if (!k) return; c = +k.dataset.c; $$('.hc', d).forEach((q) => q.setAttribute('aria-pressed', q === k)); show(); };
+  $('[data-x]', d).onclick = () => d.close();
+  const ok = $('[data-ok]', d).onclick = () => { const n = t.value.trim(); if (bare && !n) return d.close(); kept = true; setNote(b, id, { n, c }); d.close(); again(); toast('Not kaydedildi'); };
+  t.onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ok(); };
+  if (!fresh) $('[data-del]', d).onclick = (e) => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Evet, sil'; return; } kept = true; delNote(b, id); d.close(); again(); toast('Not silindi'); };
+}
+
+/* ---------- Notlarım sayfası ---------- */
+S.nt = { q: '', b: '', c: -1, all: false };
+const fold = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0302\u0304]/g, '').normalize('NFC').replace(/[''`´ʿʾ]/g, "'");
+const noteGroups = () => { const { q, b: id, c } = S.nt, k = fold(q); return recent().filter((b) => !id || b.id === id).map((b) => [b, notesOf(b).filter((x) => (c < 0 || x.c === c) && (!k || fold(`${x.q} ${x.n} ${b.title}`).includes(k)))]).filter(([, l]) => l.length); };
+const anyNotes = () => S.books.some((b) => b.notes?.some((x) => !x.d));
+function notesHtml() {
+  if (!anyNotes()) return `<div class="nempty"><div class="demo" aria-hidden="true"><i></i><i class="a"></i><i class="a s"></i><i></i><i class="b"></i></div><h2>Henüz notun yok</h2><p>${touch ? 'Bir kitap aç, yazının üzerine basılı tutup parmağını sürükle' : 'Bir kitap aç, yazıyı fareyle seç'} ve bir renk seç. Altını çizdiğin yerler ve notların burada toplanır, Word belgesi olarak da indirilir.</p></div>`;
+  const bs = recent().filter((b) => notesOf(b).length); if (!bs.some((b) => b.id === S.nt.b)) S.nt.b = '';
+  return `<div class="tools"><div class="tr"><label class="search">${ic('find')}<input id="nq" placeholder="Notlarında ara" aria-label="Notlarında ara" value="${esc(S.nt.q)}"></label><label class="sel"><span>Kitap</span><select id="nb"><option value="">Hepsi</option>${bs.map((b) => `<option value="${b.id}" ${S.nt.b === b.id ? 'selected' : ''}>${esc(b.title)}</option>`).join('')}</select></label><div class="hcs" role="group" aria-label="Renge göre süz">${HL.map(([n, a, q], i) => `<button class="hc" data-act="ntc" data-c="${i}" aria-label="${n}" title="Yalnızca ${n.toLocaleLowerCase('tr')}" aria-pressed="${S.nt.c === i}" style="--a:${a};--b:${q}"><i></i></button>`).join('')}</div><div class="nx"><button class="btn ghost" data-act="ntcopy">${ic('copy')}Kopyala</button><button class="btn" data-act="ntword">${ic('doc')}Word'e aktar</button></div></div></div><div id="nts"></div>`;
+}
+function drawNotes(anim) {
+  const box = $('#nts'); if (!box) return; if (!anyNotes()) return render(false); let left = S.nt.all ? Infinity : 120, i = 0; const g = noteGroups(), tot = g.reduce((a, [, l]) => a + l.length, 0);
+  box.innerHTML = g.length ? g.map(([b, l]) => { if (left <= 0) return ''; const s = l.slice(0, left); left -= s.length; return `<section class="ngrp"><button class="nhead" data-act="open" data-id="${b.id}"><img src="${b.cover}" alt=""><span><b>${esc(b.title)}</b><small>${esc([b.author, `${l.length} not`].filter(Boolean).join(' · '))}</small></span></button><div class="ncards">${s.map((x) => `<article class="ncard ${anim ? 'enter' : ''}" style="--i:${Math.min(i++, 14)};--a:${HL[x.c][1]};--b:${HL[x.c][2]}"><button data-act="ntopen" data-id="${b.id}" data-page="${x.p}" aria-label="Sayfa ${x.p}: kitapta aç">${noteBody(x)}</button><footer><small>Sayfa ${x.p} · ${dateTr(x.t)}</small><button class="ned" data-act="ntedit" data-id="${b.id}" data-n="${x.id}" aria-label="Notu düzenle">${ic('pen')}</button></footer></article>`).join('')}</div></section>`; }).join('') + (tot > 120 && !S.nt.all ? `<p style="text-align:center"><button class="btn ghost" data-act="ntall">Tümünü göster (${tot})</button></p>` : '') : '<p class="none">Bu aramayla eşleşen not yok.</p>';
+}
+const notesText = (g) => g.map(([b, l]) => `${b.title}${b.author ? ` (${b.author})` : ''}\n\n${l.map((x) => [x.q && `"${x.q}"`, x.n, `(${cite(b, x)})`].filter(Boolean).join('\n')).join('\n\n')}`).join('\n\n\n');
+
+/* ---------- Word belgesi ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1; t[i] = c >>> 0; } return t; })();
+/* Sıkıştırmasız zip: docx bir zip dosyasıdır. */
+function zip(files) {
+  const te = new TextEncoder(), out = [], dir = []; let at = 0; const d = new Date(), time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, day = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate();
+  for (const [name, text] of Object.entries(files)) {
+    const n = te.encode(name), b = te.encode(text); let c = ~0; for (const x of b) c = CRC[(c ^ x) & 255] ^ c >>> 8; c = ~c >>> 0;
+    const h = (sig, mid, end) => { const v = new DataView(new ArrayBuffer(sig === 0x04034b50 ? 30 : 46)); let o = 0; const w = (x, s) => { s === 4 ? v.setUint32(o, x, true) : v.setUint16(o, x, true); o += s; }; w(sig, 4); if (mid) w(20, 2); w(20, 2); w(0x800, 2); w(0, 2); w(time, 2); w(day, 2); w(c, 4); w(b.length, 4); w(b.length, 4); w(n.length, 2); w(0, 2); if (end) { w(0, 2); w(0, 2); w(0, 2); w(0, 4); w(at, 4); } return v.buffer; };
+    dir.push(h(0x02014b50, true, true), n); out.push(h(0x04034b50), n, b); at += 30 + n.length + b.length;
+  }
+  const size = dir.reduce((a, x) => a + x.byteLength, 0), e = new DataView(new ArrayBuffer(22)), k = Object.keys(files).length; e.setUint32(0, 0x06054b50, true); e.setUint16(8, k, true); e.setUint16(10, k, true); e.setUint32(12, size, true); e.setUint32(16, at, true); return new Blob([...out, ...dir, e.buffer], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+function notesDocx(g) {
+  const X = (s) => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '').replace(/\p{Cs}/gu, '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), run = (t) => X(t).split('\n').map((l, i) => `<w:r>${i ? '<w:br/>' : ''}<w:t xml:space="preserve">${l}</w:t></w:r>`).join(''), P = (st, t, x = '') => `<w:p><w:pPr><w:pStyle w:val="${st}"/>${x}</w:pPr>${run(t)}</w:p>`;
+  const body = P('Title', g.length === 1 ? g[0][0].title : 'Okuma Notları') + P('Info', `${g.length === 1 && g[0][0].author ? g[0][0].author + ' · ' : ''}${dateTr(Date.now())} · Sayfa numaraları PDF'teki sıradır; basılı numaradan farklı olabilir.`) + g.map(([b, l]) => (g.length > 1 ? P('Heading1', b.title) + (b.author ? P('Info', b.author) : '') : '') + l.map((x) => (x.q ? P('Quote', x.q, `<w:pBdr><w:left w:val="single" w:sz="24" w:space="10" w:color="${HL[x.c][2].slice(1)}"/></w:pBdr>`) : '') + (x.n ? P('Normal', x.n, '<w:keepNext/>') : x.q ? '' : P('Normal', 'Sayfada işaretlenen bölüm', '<w:keepNext/>')) + P('Source', `(${cite(b, x)})`)).join('')).join('');
+  const st = (id, name, p, r, x = '') => `<w:style w:type="paragraph" ${id === 'Normal' ? 'w:default="1" ' : ''}w:styleId="${id}"><w:name w:val="${name}"/>${id === 'Normal' ? '' : '<w:basedOn w:val="Normal"/>'}${x}<w:qFormat/><w:pPr>${p}</w:pPr><w:rPr>${r}</w:rPr></w:style>`, W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', O = 'http://schemas.openxmlformats.org/', D = 'application/vnd.openxmlformats-';
+  return zip({
+    '[Content_Types].xml': `${H}<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="${D}package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${D}officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${D}officedocument.wordprocessingml.styles+xml"/></Types>`,
+    '_rels/.rels': `${H}<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="rId1" Type="${O}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
+    'word/_rels/document.xml.rels': `${H}<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="rId1" Type="${O}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    'word/styles.xml': `${H}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="tr-TR"/></w:rPr></w:rPrDefault></w:docDefaults>${st('Normal', 'Normal', '<w:spacing w:after="80" w:line="276" w:lineRule="auto"/>', '')}${st('Title', 'Title', '<w:spacing w:after="60"/>', '<w:b/><w:color w:val="1F4FBF"/><w:sz w:val="44"/>')}${st('Heading1', 'heading 1', '<w:keepNext/><w:spacing w:before="420" w:after="60"/><w:outlineLvl w:val="0"/>', '<w:b/><w:color w:val="1F4FBF"/><w:sz w:val="30"/>', '<w:next w:val="Normal"/>')}${st('Quote', 'Quote', '<w:keepNext/><w:spacing w:before="200" w:after="80"/><w:ind w:left="284"/>', '<w:i/>')}${st('Info', 'Bilgi', '<w:spacing w:after="160"/>', '<w:color w:val="535A7C"/><w:sz w:val="19"/>')}${st('Source', 'Kaynak', '<w:spacing w:after="240"/>', '<w:color w:val="535A7C"/><w:sz w:val="19"/>')}</w:styles>`,
+    'word/document.xml': `${H}<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1304" w:right="1304" w:bottom="1304" w:left="1304" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`
+  });
+}
+function notesWord() { const g = noteGroups(); if (!g.length) return toast('Aktarılacak not yok.'); const n = g.length === 1 ? `${g[0][0].title} - Notlar` : `Okuma Notları ${dayKey(new Date())}`; return saveFile(new File([notesDocx(g)], n.replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 90).trim() + '.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), 'Notların Word belgesi olarak indirildi'); }
 
 
 /* ---------- okuma ölçümü ---------- */
@@ -1226,7 +1489,7 @@ const META = ['title', 'author', 'cat', 'mode', 'pal', 'par', 'par1', 'tone', 'i
 const coverId = (b) => b.cv ||= b.page || b.img ? cy(`${b.page || ''}|${b.img || ''}`) : '-';
 const myState = () => ({
   app: 'kutuphanem', v: 1, cats: S.cats, catsT: SY.catsT, gone: SY.gone, stat: S.own.stat, log: S.own.log,
-  books: S.books.map((b) => ({ k: keyOf(b), id: b.id, file: b.file, size: b.size, added: b.added, pages: b.pages, ...Object.fromEntries(META.map((m) => [m, b[m]])), cv: coverId(b), mt: b.mt || b.added, last: b.last, opened: b.opened, pt: b.pt || b.opened, marks: b.marks, mkt: b.mkt || 0, seen: b.seen, done: b.done }))
+  books: S.books.map((b) => ({ k: keyOf(b), id: b.id, file: b.file, size: b.size, added: b.added, pages: b.pages, ...Object.fromEntries(META.map((m) => [m, b[m]])), cv: coverId(b), mt: b.mt || b.added, last: b.last, opened: b.opened, pt: b.pt || b.opened, marks: b.marks, mkt: b.mkt || 0, notes: b.notes, seen: b.seen, done: b.done }))
 });
 async function pushState(keepalive) {
   const t = JSON.stringify(myState()), h = cy(t), path = `durum/${SY.dev}.json`, blob = new Blob([t]);
@@ -1240,7 +1503,7 @@ const PIC = /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/, COL = /^(rgb\([\d
 function cleanBook(x) {
   if (!x || !/^k[a-z0-9]+$/.test(x.id) || !x.file || !num(x.size) || !num(x.pages) || !/^[0-9a-f]{16}$|^-$/.test(x.cv)) return null;
   const pages = num(x.pages), b = { id: x.id, file: str(x.file, 500), size: num(x.size), added: num(x.added), pages, title: str(x.title, 500) || 'Adsız kitap', author: str(x.author, 300), cat: x.cat ? str(x.cat, 60) : null, mode: ['text', 'page', 'image'].includes(x.mode) ? x.mode : 'text', cv: x.cv, mt: num(x.mt), last: clamp(num(x.last) || 1, 1, pages), opened: num(x.opened), pt: num(x.pt), marks: (x.marks || []).map(num).filter((n) => n && n <= pages), mkt: num(x.mkt) };
-  if (x.pal != null) b.pal = num(x.pal); for (const k of ['par', 'par1', 'imgAr']) if (num(x[k])) b[k] = num(x[k]); for (const k of ['tone', 'imgTone']) if (COL.test(x[k])) b[k] = x[k];
+  b.notes = cleanNotes(x.notes, pages); if (x.pal != null) b.pal = num(x.pal); for (const k of ['par', 'par1', 'imgAr']) if (num(x[k])) b[k] = num(x[k]); for (const k of ['tone', 'imgTone']) if (COL.test(x[k])) b[k] = x[k];
   if (x.seen && /^\d{4}-\d\d-\d\d$/.test(x.seen.d)) b.seen = { d: x.seen.d, l: (x.seen.l || []).map(num) }; if (num(x.done)) b.done = num(x.done); return b;
 }
 async function fetchCover(b) {
@@ -1274,6 +1537,7 @@ async function merge() {
       if (!cur || R.ready && R.z === 1 && Date.now() - (b.pt || 0) > 3e4) { const go = cur && x.last !== b.last; Object.assign(b, { last: x.last, pt: x.pt, opened: Math.max(b.opened, x.opened), seen }); up = true; if (go) { (seen?.l || []).forEach((n) => R.seen.add(n)); R.to(R.of(x.last + R.o)); toast(`Diğer cihazda kaldığın yer: sayfa ${x.last}`); } }
     }
     if (x.mkt > (b.mkt || 0)) { b.marks = x.marks; b.mkt = x.mkt; up = true; } else if (!x.mkt && !b.mkt && x.marks.some((n) => !b.marks.includes(n))) { b.marks = [...new Set(b.marks.concat(x.marks))].sort((q, w) => q - w); up = true; }
+    const jn = joinNotes(b.notes, x.notes); if (JSON.stringify(jn) !== JSON.stringify(b.notes)) { b.notes = jn; up = true; if (R?.b === b) R.inked(); }
     if (x.done && !b.done) { b.done = x.done; up = true; }
     if (up) { await saveBook(b); ch = true; }
   }
@@ -1374,7 +1638,7 @@ async function unlink() { SY.stop?.abort(); clearTimeout(pokeT); pokeT = 0; SY.o
 /* ---------- ayar bölümü ---------- */
 const bar = (x) => `<div class="syp"><small>${esc(x.t)}</small><div class="prog big" style="--p:${Math.round(x.p * 100)}%"><i></i></div></div>`;
 function syncHtml() {
-  if (!SY.on) return `<p class="hint">Kitapların, kaldığın sayfalar ve okuma kaydın Mac'inle telefonun arasında kendiliğinden eşitlenir. Dosyalar yalnızca senin gördüğün gizli GitHub deponda durur.</p><ol class="steps"><li><b>Gizli depo aç</b><span>Yalnızca bir kez, ilk cihazda. <b>Gizli</b> (Private) seçili olsun, en alttaki yeşil düğmeye bas.</span><a class="btn soft" href="${NEWURL}" target="_blank" rel="noopener">Depo aç</a></li><li><b>Anahtar oluştur</b><span><b>Yalnızca seçili depolar</b>'ı (Only select repositories) işaretle, listeden <b>${DEPO}</b> deposunu seç, en alttaki yeşil düğmeye bas ve çıkan anahtarı kopyala.</span><a class="btn soft" href="${KEYURL}" target="_blank" rel="noopener">Anahtar oluştur</a></li><li><b>Anahtarı buraya yapıştır</b><form class="newcat" data-link><input name="t" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub anahtarı"><button class="btn" type="submit">Bağla</button></form><p class="err" role="alert" hidden></p></li></ol><p class="hint">Anahtar şifre gibidir: yalnızca bu cihazda saklanır, kimseyle paylaşma.</p>`;
+  if (!SY.on) return `<p class="hint">Kitapların, kaldığın sayfalar, notların ve okuma kaydın Mac'inle telefonun arasında kendiliğinden eşitlenir. Dosyalar yalnızca senin gördüğün gizli GitHub deponda durur.</p><ol class="steps"><li><b>Gizli depo aç</b><span>Yalnızca bir kez, ilk cihazda. <b>Gizli</b> (Private) seçili olsun, en alttaki yeşil düğmeye bas.</span><a class="btn soft" href="${NEWURL}" target="_blank" rel="noopener">Depo aç</a></li><li><b>Anahtar oluştur</b><span><b>Yalnızca seçili depolar</b>'ı (Only select repositories) işaretle, listeden <b>${DEPO}</b> deposunu seç, en alttaki yeşil düğmeye bas ve çıkan anahtarı kopyala.</span><a class="btn soft" href="${KEYURL}" target="_blank" rel="noopener">Anahtar oluştur</a></li><li><b>Anahtarı buraya yapıştır</b><form class="newcat" data-link><input name="t" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub anahtarı"><button class="btn" type="submit">Bağla</button></form><p class="err" role="alert" hidden></p></li></ol><p class="hint">Anahtar şifre gibidir: yalnızca bu cihazda saklanır, kimseyle paylaşma.</p>`;
   const aw = S.books.filter((b) => b.away), sz = aw.reduce((a, b) => a + b.size, 0), busy = SY.run || SY.haul;
   return `<div class="opt2"><span><b>${SY.err ? 'Eşitleme durdu' : busy ? 'Eşitleniyor' : 'Eşitlendi'}</b><small>${SY.err ? esc(SY.err) : SY.on.t ? 'Son eşitleme: ' + new Date(SY.on.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : 'İlk eşitleme yapılıyor'}</small></span><button class="btn soft" data-s="sync" ${SY.run ? 'disabled' : ''}>Şimdi eşitle</button></div>${SY.prog ? bar(SY.prog) + '<p class="hint">Yükleme bitene kadar Kütüphanem açık kalsın. Kapatırsan bir sonraki açılışta kaldığı yerden sürer.</p>' : ''}<div class="opt2"><span><b>Bu cihazdaki kitaplar</b><small>${S.books.length - aw.length} / ${S.books.length} kitap burada.${aw.length ? ` Kalan ${aw.length} kitap (${mb(sz)}) açtığında iner.` : ' Hepsi internetsiz de açılır.'}</small></span>${aw.length || SY.down ? `<button class="btn soft" data-s="getall">${SY.down ? 'Durdur' : 'Tümünü indir'}</button>` : ''}</div>${SY.down ? bar(SY.down) : ''}<div class="acts" style="justify-content:flex-start"><button class="btn soft" data-s="unlink">Bağlantıyı kes</button></div>`;
 }
@@ -1399,6 +1663,11 @@ $('#app').addEventListener('click', (e) => {
   if (a === 'row') $('.row', t.closest('.grp')).scrollBy({ left: t.dataset.d * innerWidth * .6, behavior: calm.matches ? 'auto' : 'smooth' });
   if (a === 'open') openBook(id, t, +t.dataset.page || 0);
   if (a === 'hero' && !swiped) { const i = +t.closest('.slot').dataset.i; i === S.hero ? openBook(id, t) : heroGo(i); }
+  if (a === 'ntopen') openBook(id, $('.nhead', t.closest('.ngrp')), +t.dataset.page);
+  if (a === 'ntedit') noteDlg(S.books.find((b) => b.id === id), t.dataset.n);
+  if (a === 'ntc') { S.nt.c = S.nt.c === +t.dataset.c ? -1 : +t.dataset.c; $$('.tools .hc').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.c === S.nt.c)); drawNotes(); }
+  if (a === 'ntall') { S.nt.all = true; drawNotes(); } if (a === 'ntword') notesWord();
+  if (a === 'ntcopy') { const g = noteGroups(); g.length ? copyText(notesText(g), 'Notların kaynağıyla birlikte kopyalandı') : toast('Kopyalanacak not yok.'); }
   if (a === 'openhero') { const s = $(`.slot[data-i="${S.hero}"] .book`); openBook(s.dataset.id, s); }
   if (a === 'ddr') { S.dd = { ...S.dd, r: t.dataset.m, o: 0, all: false }; drawStats(); $(`#dd [data-act=ddr][data-m=${S.dd.r}]`).focus(); }
   if (a === 'ddm') { S.dd.m = t.dataset.m; drawStats(); $(`#dd [data-act=ddm][data-m=${S.dd.m}]`).focus(); }
@@ -1406,7 +1675,7 @@ $('#app').addEventListener('click', (e) => {
   if (a === 'ddall') { S.dd.all = true; drawStats(false); }
   if (a === 'prev') heroGo(S.hero - 1); if (a === 'next') heroGo(S.hero + 1);
 });
-$('#app').addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; drawShelf(false); } if (e.target.id === 'sort') { S.prefs.sort = e.target.value; saveKv('prefs', S.prefs); drawShelf(false); } });
+$('#app').addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; drawShelf(false); } if (e.target.id === 'nq') { S.nt.q = e.target.value; drawNotes(); } if (e.target.id === 'nb') { S.nt.b = e.target.value; drawNotes(); } if (e.target.id === 'sort') { S.prefs.sort = e.target.value; saveKv('prefs', S.prefs); drawShelf(false); } });
 for (const k of ['pointerover', 'focusin']) $('#app').addEventListener(k, (e) => { if ($('#dd')) tipFor(e.target.closest('.col')); });
 $('#veil').onclick = closeSet;
 $('#set').addEventListener('click', async (e) => {
@@ -1426,8 +1695,9 @@ $('#bak').onchange = (e) => { if (e.target.files[0]) restore(e.target.files[0]);
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
   if (R) {
-    if (e.target.type === 'range') return;
-    const k = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Escape: 'close', '+': 'in', '=': 'in', '-': 'out', 0: 'fit', ArrowUp: 'up', ArrowDown: 'down', f: 'full', b: 'mark' }[e.key] || (e.key === ' ' && e.target.tagName !== 'BUTTON' ? 'next' : null);
+    if (e.target.type === 'range') return; if (e.key === 'Escape' && (R.unsel() || R.undraw())) return e.preventDefault(); if (R.drw?.contains(e.target) && !/^(Arrow(Left|Right)|Page)/.test(e.key)) return;
+    if ((e.metaKey || e.ctrlKey) && e.key === 'c' && R.sel && !R.sel.box) { e.preventDefault(); $('[data-k=copy]', R.pop)?.click(); return; }
+    const k = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Escape: 'close', '+': 'in', '=': 'in', '-': 'out', 0: 'fit', ArrowUp: 'up', ArrowDown: 'down', f: 'full', b: 'mark', k: 'pen', i: 'list' }[e.key] || (e.key === ' ' && e.target.tagName !== 'BUTTON' ? 'next' : null);
     if (k && (!e.metaKey && !e.ctrlKey || /^[-+=0]$/.test(e.key))) { e.preventDefault(); R.cmd(k); } return;
   }
   if (back) { if (e.key === 'Escape') closeSet(); return; }
