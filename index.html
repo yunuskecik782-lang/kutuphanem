@@ -182,27 +182,23 @@ dialog::backdrop{background:rgba(22,26,53,.6);animation:fade .3s}
 .rbar .ttl{flex:1;min-width:0;text-align:center;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rb{min-width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 11px;font-size:14px;font-weight:500;color:#e4e6f2;transition:background .2s}
 .rb:hover{background:rgba(255,255,255,.14)}.rb[aria-pressed=true]{color:var(--gold)}.rb[aria-pressed=true] .ic{fill:var(--gold)}
-.desk{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:none;cursor:pointer}
-.desk.zoom{overflow:auto;touch-action:auto;cursor:default}
-.center{min-width:100%;min-height:100%;width:max-content;display:grid;place-items:center;padding:14px 76px 20px}
-.stage{position:relative;perspective:2600px;perspective-origin:50% 42%;opacity:0}
+.desk{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.desk.zoom{cursor:grab}.desk.zoom:active{cursor:grabbing}
+.view{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+.stage{position:absolute;opacity:0;will-change:transform}
 .stage.on{opacity:1}
-.leafs{position:absolute;inset:0;transform-style:preserve-3d}
+.gl{z-index:2;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
 .pg{position:absolute;top:0;background:#fffefb;overflow:hidden}
-.pg canvas,.strip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pg::after{content:"";position:absolute;inset:0;pointer-events:none}
 .pg.L::after{background:linear-gradient(270deg,rgba(20,14,0,.34),rgba(20,14,0,.09) 5%,transparent 15%)}
 .pg.R::after{background:linear-gradient(90deg,rgba(20,14,0,.34),rgba(20,14,0,.09) 5%,transparent 15%)}
-.pg .cast{position:absolute;inset:0;background:#0b0d1e;opacity:0;z-index:2}
 .blk{position:absolute;top:3px;bottom:-3px;background:repeating-linear-gradient(90deg,#efe9da 0 1px,#bdb5a2 1px 2px);transition:width .5s}
 .glow{position:absolute;inset:auto -4% -26px;height:50px;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
-.leaf{position:absolute;top:0;transform-style:preserve-3d}
-.strip{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
-.strip .f{position:absolute;top:0;bottom:0;left:0;right:-1.5px;overflow:hidden;background:#fffefb;backface-visibility:hidden}
-.strip .f.k{transform:rotateY(180deg)}
-.strip .f i{position:absolute;inset:0}
-.krem canvas{mix-blend-mode:multiply}.krem .pg,.krem .strip .f{background:#f4e7cb}
-.gece canvas{filter:invert(.91) hue-rotate(180deg)}.gece .pg,.gece .strip .f{background:#191919}.gece .blk{filter:brightness(.35)}
+.zm{display:flex;align-items:center}.zm .zv{min-width:58px;padding:0 4px;font-variant-numeric:tabular-nums}.rb:disabled{opacity:.35;pointer-events:none}
+.zb{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:6px 16px;border-radius:99px;background:rgba(20,28,60,.78);color:#fff;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .25s;pointer-events:none;z-index:4}.zb.on{opacity:1}
+.pg.L{box-shadow:1px 0 #b3b0a9}.krem .pg{background:#f4e7cb}.krem .pg.L{box-shadow:1px 0 #a89f8a}
+.gece .pg{background:#1b1b1b}.gece .pg.L{box-shadow:1px 0 #181711}.gece .blk{filter:brightness(.35)}
 .side{position:absolute;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;z-index:4;transition:.25s var(--ease)}
 .side:hover{background:#fff;color:var(--ink);transform:scale(1.08)}.side[disabled]{opacity:0;pointer-events:none}
 .side.l{left:14px}.side.r{right:14px}
@@ -214,14 +210,16 @@ dialog::backdrop{background:rgba(22,26,53,.6);animation:fade .3s}
 .rfoot input::-webkit-slider-thumb:hover{transform:scale(1.25)}
 .rfoot input::-moz-range-track{height:6px;border-radius:9px;background:#4a5180}.rfoot input::-moz-range-progress{height:6px;border-radius:9px;background:var(--gold)}
 .quiet .rbar{transform:translateY(-110%)}.quiet .rfoot{transform:translateY(110%)}
-.fly{position:fixed;left:0;top:0;z-index:700;transform-origin:0 0;border-radius:2px 5px 5px 2px;box-shadow:0 30px 60px rgba(0,0,0,.45);object-fit:fill;background:#fff;pointer-events:none}
-.wait{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:14px;color:#d5d8ea;z-index:5}
+.fly{will-change:transform;position:fixed;left:0;top:0;z-index:700;transform-origin:0 0;border-radius:2px 5px 5px 2px;box-shadow:0 30px 60px rgba(0,0,0,.45);object-fit:fill;background:#fff;pointer-events:none}
+.fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:inherit}
+.wait{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 18px 9px 14px;border-radius:99px;background:rgba(255,255,255,.14);font-size:14px;color:#d5d8ea;z-index:5;animation:rise .3s var(--ease)}
+.wait i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:don .8s linear infinite}@keyframes don{to{transform:rotate(1turn)}}
 
 @media(max-width:820px){
 .wrap{padding:0 16px}.bar{flex-wrap:wrap;padding-top:14px}.nav{order:3;width:100%;justify-content:space-between}.nav button{padding:0 4px;font-size:12.5px;flex:1 1 auto;white-space:nowrap}.week b{height:26px}.hello{padding-top:22px}
 .hello h1{font-size:30px}.flow{height:340px}.shelf{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .cell .stand,.cell .meta{padding-left:13px;padding-right:13px}
-.center{padding:8px}.side{display:none}.rbar{gap:0;padding:6px}.rb span,.opt{display:none}.rfoot{padding:4px 14px 12px;gap:10px}.rfoot output{min-width:0!important}.drop div{padding:40px 24px}
+.side,.zm .zv{display:none}.rbar{gap:0;padding:6px}.rb span,.opt{display:none}.rfoot{padding:4px 14px 12px;gap:10px}.rfoot output{min-width:0!important}.drop div{padding:40px 24px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
@@ -375,7 +373,7 @@ button,a,summary,input,select{touch-action:manipulation}
 .toasts{bottom:calc(84px + env(safe-area-inset-bottom))}
 #set{padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 @media(max-width:820px){.bar{padding-top:calc(14px + env(safe-area-inset-top))}.rbar{padding:calc(6px + env(safe-area-inset-top)) 6px 6px}.rfoot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}#set{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}input:not([type=range]):not([type=checkbox]),select,#set input:not([type=checkbox]),.field input,.field select,.search input,.sel select{font-size:16px}}
-@media(max-width:820px){.items{max-height:40dvh}.desk.zoom~.side{display:grid;top:auto;bottom:calc(74px + env(safe-area-inset-bottom));width:50px;height:50px}.side[disabled]{opacity:0}}
+@media(max-width:820px){.items{max-height:40dvh}}
 
 /* eşitleme */
 .cloud{position:absolute;z-index:4;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--blue);display:grid;place-items:center;box-shadow:0 3px 10px rgba(20,40,90,.28);transform:translateZ(1px);pointer-events:none}.cloud .ic{width:18px;height:18px}
@@ -602,7 +600,8 @@ function render(anim = true) {
   const has = S.books.length, V = S.view; let h = '';
   document.body.dataset.view = has || V === 'cats' ? V : 'empty';
   $$('.nav button').forEach((x) => x.dataset.v === V ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); pill();
-  if (!has && V !== 'cats') h = `<div class="wrap hello"><div><h1>Hoş geldin</h1><p>Rafların hazır, ilk kitabını bekliyor.</p></div></div><div class="wrap first"><div class="ghosts" aria-hidden="true"><i></i><i></i><i></i></div><h2>Kütüphanen henüz boş</h2><p>Kitap eklemek için sol üstteki <b>Kütüphanem</b> simgesine tıkla. Arkadan Ayarlar açılır.</p><button class="btn" data-act="settings">Ayarları aç</button></div>`;
+  if (!has && V !== 'cats' && SY.wait) h = `<div class="wrap hello"><div><h1>Hoş geldin</h1><p>Kitapların getiriliyor…</p></div></div><div class="wrap first"><div class="ghosts wait" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+  else if (!has && V !== 'cats') h = `<div class="wrap hello"><div><h1>Hoş geldin</h1><p>Rafların hazır, ilk kitabını bekliyor.</p></div></div><div class="wrap first"><div class="ghosts" aria-hidden="true"><i></i><i></i><i></i></div><h2>Kütüphanen henüz boş</h2><p>Kitap eklemek için sol üstteki <b>Kütüphanem</b> simgesine tıkla. Arkadan Ayarlar açılır.</p><button class="btn" data-act="settings">Ayarları aç</button></div>`;
   else if (V === 'home') {
     const w = week(), l = heroList(); S.hero = clamp(S.hero, 0, l.length - 1);
     h = `<div class="wrap hello"><div><h1>Hoş geldin</h1><p>${w.sum ? `Bu hafta ${w.sum} sayfa okudun.` : 'Bugün birkaç sayfaya ne dersin?'}</p></div><button class="wk" data-act="nav" data-v="stats" title="Dijital Denge'yi aç">${w.html}</button></div>
@@ -674,7 +673,7 @@ function drawSet() {
   if (T === 'books') b = S.books.length ? `<div class="slist">${sorted(S.books).map((x) => `<button data-s="edit" data-id="${x.id}"><img src="${x.cover}" alt=""><span><b>${esc(x.title)}</b><small>${esc([x.author, x.cat || 'Diğer'].filter(Boolean).join(' · '))}</small></span>${ic('pen')}</button>`).join('')}</div>` : '<p class="hint">Henüz kitap yok. Önce PDF ekle.</p>';
   if (T === 'cats') b = `<form class="newcat"><input maxlength="30" placeholder="Yeni kategori adı" aria-label="Yeni kategori adı"><button class="btn">Ekle</button></form><p class="hint">Ana sayfadaki raflar bu sırayla görünür.</p><div class="scats">${S.cats.map((c, i) => `<div data-cat="${esc(c)}"><input maxlength="30" value="${esc(c)}" aria-label="Kategori adı"><small>${S.books.filter((x) => x.cat === c).length}</small><button data-s="up" aria-label="${esc(c)}: yukarı taşı" ${i ? '' : 'disabled'}>${ic('aup')}</button><button data-s="down" aria-label="${esc(c)}: aşağı taşı" ${i < S.cats.length - 1 ? '' : 'disabled'}>${ic('adown')}</button><button data-s="delcat" aria-label="${esc(c)}: sil">${ic('x')}</button></div>`).join('')}</div>`;
   if (T === 'sync') b = `<div id="sy">${syncHtml()}</div>`;
-  if (T === 'look') b = `<div class="opt2"><span><b>Renk teması</b><small>Açık mavi ya da koyu lacivert</small></span><div class="seg" role="group" aria-label="Renk teması"><button data-s="theme" data-m="" aria-pressed="${!S.prefs.night}">Açık</button><button data-s="theme" data-m="1" aria-pressed="${!!S.prefs.night}">Gece Mavisi</button></div></div><label class="opt2"><span><b>Hareketli arka plan</b><small>Dalgalar ve renkler yavaşça akar</small></span><input type="checkbox" data-s="motion" ${S.prefs.still ? '' : 'checked'}></label><div class="opt2"><span><b>Okuma kaydı</b><small>Kaldığın yerler, işaretler ve kategoriler. PDF'ler dahil değildir.</small></span></div><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="btn soft" data-s="backup">Yedekle</button><button class="btn soft" data-s="restore">Yedekten yükle</button></div><p class="hint">${SY.on ? 'Kitapların bu cihazda ve yalnızca senin gördüğün gizli GitHub deponda durur.' : 'Kitapların yalnızca bu cihazda durur, internete gönderilmez.'}</p>`;
+  if (T === 'look') b = `<div class="opt2"><span><b>Renk teması</b><small>Açık mavi ya da koyu lacivert</small></span><div class="seg" role="group" aria-label="Renk teması"><button data-s="theme" data-m="" aria-pressed="${!S.prefs.night}">Açık</button><button data-s="theme" data-m="1" aria-pressed="${!!S.prefs.night}">Gece Mavisi</button></div></div><label class="opt2"><span><b>Hareketli arka plan</b><small>Dalgalar ve renkler yavaşça akar</small></span><input type="checkbox" data-s="motion" ${S.prefs.still ? '' : 'checked'}></label><div class="opt2"><span><b>Okuma kaydı</b><small>Kaldığın yerler, işaretler ve kategoriler. PDF'ler dahil değildir.</small></span></div><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="btn soft" data-s="backup">Yedekle</button><button class="btn soft" data-s="restore">Yedekten yükle</button></div><p class="hint">${SY.on ? SY.where : 'Kitapların yalnızca bu cihazda durur, internete gönderilmez.'}</p>`;
   $('#set').innerHTML = `<header><h2>Ayarlar</h2><button class="sx" data-s="close" aria-label="Ayarları kapat">${ic('x')}</button></header><nav class="stabs" aria-label="Ayar bölümleri">${TABS.map(([k, n, i]) => `<button data-s="tab" data-t="${k}" ${T === k ? 'aria-current="true"' : ''}>${ic(i)}${n}</button>`).join('')}</nav><div class="sbody" data-t="${T}">${b}</div>`;
 }
 const refresh = () => { render(false); if (back) drawSet(); };
@@ -751,6 +750,7 @@ function editBook(o) {
 async function backup() {
   const data = { app: 'kutuphanem', v: 3, cats: S.cats, log: S.log, stat: S.stat, books: S.books.map(({ cover, page, img, ...b }) => b).concat(S.pending) };
   const file = new File([JSON.stringify(data)], `kutuphanem-yedek-${dayKey(new Date())}.json`, { type: 'application/json' });
+  if (SY.dl) { try { await SY.dl.save({ filename: file.name, data: file }); toast('Okuma kaydın indirildi. PDF dosyaların bu yedeğe dahil değil.'); } catch {} return; }
   if (touch && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   toast('Okuma kaydın indirildi. PDF dosyaların bu yedeğe dahil değil.');
@@ -761,70 +761,193 @@ async function restore(f) {
     for (const c of o.cats || []) if (typeof c === 'string' && !S.cats.includes(c)) S.cats.push(c);
     const miss = [], ids = new Map();
     for (const x of o.books) { const b = S.books.find((y) => y.file === x.file && y.size === x.size); if (b) ids.set(x.id, b.id); if (!b) miss.push(x); else if ((+x.opened || 0) > b.opened) { b.last = clamp(+x.last || 1, 1, b.pages); b.opened = b.pt = +x.opened; b.marks = (x.marks || []).map(Number).filter(Boolean); b.mkt = b.opened; await saveBook(b); } }
-    S.pending = miss; saveKv('pending', miss); saveCats(); if (!SY.on) track((st, lg) => { for (const [k, v] of Object.entries(o.log || {})) if (/^\d{4}-\d\d-\d\d$/.test(k)) lg[k] = Math.max(lg[k] || 0, +v || 0); mergeStat(st, o.stat || {}, ids); }); await flushStat(); refresh();
+    S.pending = miss; saveKv('pending', miss); saveCats(); const skip = SY.on ? new Set(Object.keys(S.log).concat(Object.keys(S.stat.d))) : new Set(); if (SY.on) for (const q of [o.log || {}, o.stat?.d || {}]) for (const k of Object.keys(q)) if (skip.has(k)) delete q[k]; if (SY.on && o.stat?.ses) o.stat.ses = o.stat.ses.filter((x) => !S.stat.ses.some((y) => y.t === +x.t)); track((st, lg) => { for (const [k, v] of Object.entries(o.log || {})) if (/^\d{4}-\d\d-\d\d$/.test(k)) lg[k] = Math.max(lg[k] || 0, +v || 0); mergeStat(st, o.stat || {}, ids); }); await flushStat(); refresh();
     toast(miss.length ? `Yedek yüklendi. ${miss.length} kitabın PDF'ini yeniden ekleyince kaldığın yer geri gelir.` : 'Yedek yüklendi.');
   } catch { toast('Bu dosya bir Kütüphanem yedeği değil.'); }
 }
 
 
+/* ---------- sayfa çevirme çizimi (WebGL) ---------- */
+/* Dönen yaprak tek bir ağ olarak ekran kartında bükülür. Durağan sayfalar normal tuval olarak altta kalır; bu katman yalnızca dönen yaprağı ve gölgesini çizer. */
+const VS = `precision highp float;attribute vec2 p;uniform vec2 size,c,o,desk,vt,all;uniform float dy,vz,D,d,k,r,ang,hard,cor,bias;varying vec2 uv;varying float ph;
+void main(){vec2 q=p*size;vec3 P;ph=0.;uv=p;
+if(hard>.5){P=vec3(q.x*cos(ang),q.y,q.x*sin(ang));ph=ang;}
+else{float y=cor>0.?q.y:size.y-q.y,L=sqrt(1.+k*k);vec2 n=vec2(1.,k)/L,w=vec2(q.x,y);float s=(q.x+k*y-d-k*size.y)/L,z=0.;
+if(s>0.){float f=s/r;if(f<3.14159){w+=n*(r*sin(f)-s);z=r*(1.-cos(f));ph=f;}else{w+=n*(3.14159*r-2.*s);z=2.*r;ph=3.14159;}}
+P=vec3(w.x,cor>0.?w.y:size.y-w.y,z);}
+float W=1.-P.z/D;vec2 b=c+(P.xy-c)/W,S=((o+b)-desk*.5)*vz+desk*.5+vt,C=vec2(S.x/all.x*2.-1.,1.-(S.y+dy)/all.y*2.);
+gl_Position=vec4(C*W,(-P.z/D+bias)*W,W);}`;
+const FS = `precision highp float;uniform sampler2D A,B;uniform vec3 paper;uniform float hasA,hasB,one,fade,hard,amt;varying vec2 uv;varying float ph;
+float gut(float u){return u<.05?mix(.34,.09,u/.05):u<.15?mix(.09,0.,(u-.05)/.1):0.;}
+void main(){vec3 col;float s=sin(ph)*amt;if(FACE){col=hasA>.5?texture2D(A,uv).rgb:paper;col*=1.-.34*s*s*s-.05*s;}
+else{vec2 m=vec2(1.-uv.x,uv.y);if(one>.5)col=mix(paper,hasA>.5?texture2D(A,uv).rgb:paper,.1)*.985;else col=hasB>.5?texture2D(B,m).rgb:paper;col*=1.-.3*s-.06*sin(ph*2.)*s;}
+float g=gut(uv.x)*(hard>.5&&FACE?.5:1.);col=mix(col,vec3(.078,.055,0.),g);gl_FragColor=vec4(col,1.)*fade;}`;
+const SV = `precision highp float;attribute vec2 p;uniform vec2 size,o,desk,vt,all;uniform float vz,dy;varying vec2 b;void main(){b=vec2(mix(-size.x*1.15,size.x*1.15,p.x),mix(-size.y*.1,size.y*1.1,p.y));vec2 S=((o+b)-desk*.5)*vz+desk*.5+vt;gl_Position=vec4(S.x/all.x*2.-1.,1.-(S.y+dy)/all.y*2.,0.,1.);}`;
+const SF = `precision highp float;uniform vec2 size;uniform float d,k,r,ang,hard,cor,fade;varying vec2 b;
+float box(vec2 p){vec2 q=abs(p-size*.5)-size*.5;return length(max(q,0.))+min(max(q.x,q.y),0.);}
+void main(){float a=0.;if(hard>.5){float e=size.x*cos(ang),l=sin(ang),w=12.+size.x*.12*l,lo=min(e,0.),hi=max(e,0.);a=.34*l*smoothstep(lo-w,lo+w*.4,b.x)*(1.-smoothstep(hi-w*.4,hi+w,b.x))*(1.-smoothstep(-w*.2,w*.5,box(vec2(size.x*.5,b.y))));}
+else{vec2 w=vec2(b.x,cor>0.?b.y:size.y-b.y);float L=sqrt(1.+k*k);vec2 n=vec2(1.,k)/L;float q=(w.x+k*w.y-d-k*size.y)/L,m=min(q,0.),soft=r*1.3+5.;
+vec2 S=w+n*(3.14159*r-m-q);a=.36*(1.-smoothstep(-soft*.5,soft,box(S)))*exp(-max(q,0.)/(r*1.15))*smoothstep(0.,size.x*.05,r)*(1.-smoothstep(-4.,soft*.6,box(vec2(size.x*.5,b.y))));}
+gl_FragColor=vec4(.03,.035,.1,1.)*a*fade;}`;
+class Curl {
+  constructor(cv) {
+    const gl = this.gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!gl) throw 0; this.cv = cv; this.tx = new Map();
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const prog = (v, f) => { const g = gl.createProgram(); gl.attachShader(g, sh(gl.VERTEX_SHADER, v)); gl.attachShader(g, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(g, 0, 'p'); gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(g)); const u = {}, n = gl.getProgramParameter(g, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(g, i); u[a.name] = [gl.getUniformLocation(g, a.name), a.type]; } return { g, u }; };
+    this.sheet = prog(VS, FS.replaceAll('FACE', '(!gl_FrontFacing)')); this.shade = prog(SV, SF);
+    const X = 72, Y = 28, v = [], ix = []; for (let j = 0; j <= Y; j++) for (let i = 0; i <= X; i++) v.push(i / X, j / Y); for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) { const a = j * (X + 1) + i, b = a + X + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); }
+    this.n = ix.length; this.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+    this.qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+  }
+  tex(cv) {
+    if (!cv) return null; const gl = this.gl; let t = this.tx.get(cv); if (t) { this.tx.delete(cv); this.tx.set(cv, t); return t; }
+    t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, cv); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    this.tx.set(cv, t); while (this.tx.size > 9) { const k = this.tx.keys().next().value; gl.deleteTexture(this.tx.get(k)); this.tx.delete(k); } return t;
+  }
+  size(w, h, dpr) { this.w = w; this.h = h; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); this.gl.viewport(0, 0, this.cv.width, this.cv.height); }
+  set(pr, o) { const gl = this.gl; for (const k in o) { const u = pr.u[k]; if (!u) continue; const v = o[k]; u[1] === gl.FLOAT ? gl.uniform1f(u[0], v) : u[1] === gl.FLOAT_VEC2 ? gl.uniform2f(u[0], v[0], v[1]) : u[1] === gl.FLOAT_VEC3 ? gl.uniform3f(u[0], ...v) : gl.uniform1i(u[0], v); } }
+  draw(all, l) {
+    const gl = this.gl; gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); if (l.clip) { gl.enable(gl.SCISSOR_TEST); gl.scissor(...l.clip); }
+    gl.useProgram(this.shade.g); gl.bindBuffer(gl.ARRAY_BUFFER, this.qb); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); for (const f of all) { this.set(this.shade, { ...l, ...f }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.useProgram(this.sheet.g); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    for (const f of all) { const a = this.tex(f.front), b = this.tex(f.back); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b); gl.activeTexture(gl.TEXTURE0); this.set(this.sheet, { ...l, ...f, A: 0, B: 1, hasA: a ? 1 : 0, hasB: b ? 1 : 0 }); gl.drawElements(gl.TRIANGLES, this.n, gl.UNSIGNED_SHORT, 0); }
+  }
+  free() { this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+}
+
 /* ---------- okuyucu ---------- */
 let R = null;
-const KN = 14;
+const PAPER = { beyaz: [1, .996, .984], krem: [.957, .906, .796], gece: [.106, .106, .106] }, ZMAX = 5, STEPS = [1, 1.35, 1.8, 2.4, 3.2, 4.2], frame = () => new Promise(requestAnimationFrame);
+/* Kâğıt rengi sayfa çizilirken bir kez işlenir; böylece çevirirken ve yakınlaştırırken süzgeç hesaplanmaz. */
+function toned(c, p) {
+  if (p === 'krem') { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#f4e7cb'; g.fillRect(0, 0, c.width, c.height); return c; }
+  if (p !== 'gece') return c; const n = cvs(c.width, c.height), g = n.getContext('2d', { alpha: false }), fill = (op, x) => { g.globalCompositeOperation = op; g.fillStyle = x; g.fillRect(0, 0, n.width, n.height); };
+  fill('source-over', '#fff'); g.globalCompositeOperation = 'difference'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'color'; g.drawImage(c, 0, 0); fill('multiply', '#e6e3dc'); fill('lighten', '#1b1b1b'); c.width = 0; return n;
+}
 class Reader {
   constructor(b, page) {
-    this.b = b; this.o = b.mode === 'page' ? 0 : 1; this.N = b.pages + this.o; this.want = page || b.opened ? clamp(page || b.last, 1, b.pages) + this.o : 1; this.z = 1; this.cache = new Map(); this.busy = new Map(); this.s = 0; this.t0 = Date.now(); this.seen = new Set(b.seen?.d === dayKey(new Date()) ? b.seen.l : []); if (b.opened && b.last >= b.pages) b.done ||= b.opened; if (b.opened && !page) for (const n of [b.last - 1, b.last]) if (!b.seen || b.seen.l.includes(n)) this.seen.add(n);
+    this.b = b; this.o = b.mode === 'page' ? 0 : 1; this.N = b.pages + this.o; this.want = page || b.opened ? clamp(page || b.last, 1, b.pages) + this.o : 1; this.v = { z: 1, x: 0, y: 0 }; this.cache = new Map(); this.old = new Map(); this.busy = new Map(); this.held = []; this.flips = []; this.hi = new Map(); this.s = 0; this.t0 = Date.now(); this.seen = new Set(b.seen?.d === dayKey(new Date()) ? b.seen.l : []); if (b.opened && b.last >= b.pages) b.done ||= b.opened; if (b.opened && !page) for (const n of [b.last - 1, b.last]) if (!b.seen || b.seen.l.includes(n)) this.seen.add(n);
     const e = this.el = document.createElement('div'); e.className = 'reader'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', b.title);
-    e.innerHTML = `<div class="rbar"><button class="rb" data-r="close">${ic('left')}<span>Rafa dön</span></button><div class="ttl">${esc(b.title)}</div><button class="rb" data-r="out" aria-label="Uzaklaştır">${ic('minus')}</button><button class="rb" data-r="in" aria-label="Yakınlaştır">${ic('plus')}</button><button class="rb opt" data-r="mode"></button><button class="rb" data-r="paper" aria-label="Kâğıt rengi">${ic('sun')}<span></span></button><button class="rb" data-r="mark" aria-label="Bu sayfaya işaret koy">${ic('mark')}</button><button class="rb opt" data-r="full" aria-label="Tam ekran">${ic('full')}</button></div>
-    <div class="desk"><div class="center"><div class="stage"><div class="glow"></div><div class="blk bl"></div><div class="blk br"></div><div class="leafs"><div class="pg L"><canvas></canvas><div class="cast"></div></div><div class="pg R"><canvas></canvas><div class="cast"></div></div></div></div></div></div>
+    e.innerHTML = `<div class="rbar"><button class="rb" data-r="close">${ic('left')}<span>Rafa dön</span></button><div class="ttl">${esc(b.title)}</div><div class="zm" role="group" aria-label="Yakınlaştırma"><button class="rb" data-r="out" aria-label="Uzaklaştır">${ic('minus')}</button><button class="rb zv" data-r="fit" aria-label="Sayfaya sığdır" title="Sayfaya sığdır">%100</button><button class="rb" data-r="in" aria-label="Yakınlaştır">${ic('plus')}</button></div><button class="rb opt" data-r="mode"></button><button class="rb" data-r="paper" aria-label="Kâğıt rengi">${ic('sun')}<span></span></button><button class="rb" data-r="mark" aria-label="Bu sayfaya işaret koy">${ic('mark')}</button><button class="rb opt" data-r="full" aria-label="Tam ekran">${ic('full')}</button></div>
+    <div class="desk"><div class="view"><div class="stage"><div class="glow"></div><div class="blk bl"></div><div class="blk br"></div><div class="pg L"></div><div class="pg R"></div></div></div><div class="zb" aria-hidden="true"></div></div><canvas class="gl"></canvas>
     <button class="side l" data-r="prev" aria-label="Önceki sayfa">${ic('left')}</button><button class="side r" data-r="next" aria-label="Sonraki sayfa">${ic('right')}</button>
     <div class="rfoot"><output></output><input type="range" min="1" max="${b.pages}" value="1" aria-label="Sayfaya git"><output></output></div>`;
     document.body.append(e); document.body.style.overflow = 'hidden'; document.body.classList.add('reading'); $('#app').inert = true;
-    this.desk = $('.desk', e); this.stage = $('.stage', e); this.leafs = $('.leafs', e); this.L = $('.pg.L', e); this.Rr = $('.pg.R', e); this.range = $('input', e); this.paper();
+    this.desk = $('.desk', e); this.vw = $('.view', e); this.stage = $('.stage', e); this.L = $('.pg.L', e); this.Rr = $('.pg.R', e); this.range = $('input', e); this.paper();
+    const cv = $('.gl', e), start = () => { try { this.gl = new Curl(cv); if (this.DW) this.gl.size(this.EW, this.EH, this.gd); } catch (x) { if (x) console.warn(x); this.gl = null; } }; start(); cv.addEventListener('webglcontextlost', (x) => { x.preventDefault(); if (this.dead) return; this.gl = null; this.finish(); }); cv.addEventListener('webglcontextrestored', () => { if (!this.dead) start(); });
+    /* Ekranın kendi hızı (60, 120 ya da pil tasarrufunda 30 kare); yavaşlık buna göre anlaşılır. */
+    this.hz = 17; const gaps = []; let was = 0; const beat = (n) => { if (was) gaps.push(n - was); was = n; if (gaps.length < 24 && !this.dead) return requestAnimationFrame(beat); gaps.sort((a, b) => a - b); this.hz = Math.max(16, gaps[gaps.length >> 1]); }; requestAnimationFrame(beat);
     this.layout();
     e.addEventListener('click', (v) => { const k = v.target.closest('[data-r]')?.dataset.r; if (k) this.cmd(k); });
     this.range.oninput = () => { this.foot(+this.range.value + this.o); }; this.range.onchange = () => { this.goto(+this.range.value + this.o); };
-    for (const x of $$('.side', e)) x.disabled = true; this.pointer(); this.ro = new ResizeObserver(() => { clearTimeout(this.rt); this.rt = setTimeout(() => this.relayout(), 120); }); this.ro.observe(this.desk);
-    e.onpointermove = e.onpointerdown = e.onwheel = () => this.wake(); this.wake();
+    for (const x of $$('.side', e)) x.disabled = true; this.pointer(); this.ro = new ResizeObserver(() => { clearTimeout(this.rt); this.rt = setTimeout(() => { if (this.desk.clientWidth !== this.DW || this.desk.clientHeight !== this.DH) this.relayout(); }, 90); }); this.ro.observe(this.desk);
+    e.onpointermove = e.onpointerdown = (v) => { this.act = Date.now(); if (v.pointerType === 'mouse') this.wake(); }; e.onkeydown = () => this.wake(); this.wake();
   }
+  get z() { return this.v.z; }
   wake() { this.act = Date.now(); this.el.classList.remove('quiet'); clearTimeout(this.qt); this.qt = setTimeout(() => { if (document.fullscreenElement && !this.el.querySelector('.rbar :focus-visible,.rfoot :focus-visible')) this.el.classList.add('quiet'); }, 2500); }
+
+  /* ----- yerleşim ----- */
   layout() {
-    const phone = innerWidth <= 820, W = this.desk.clientWidth - (phone ? 16 : 152), H = this.desk.clientHeight - (phone ? 16 : 40);
-    this.single = S.prefs.single || this.b.par > 1.05 || W < H * this.b.par * 1.15; const k = this.single ? 1 : 2;
-    this.ph = Math.floor(Math.min(H, W / k / this.b.par) * this.z); this.pw = Math.floor(this.ph * this.b.par);
-    this.stage.style.width = this.pw * k + 'px'; this.stage.style.height = this.ph + 'px'; this.x0 = this.single ? 0 : this.pw;
+    const phone = innerWidth <= 820, DW = this.DW = this.desk.clientWidth, DH = this.DH = this.desk.clientHeight, W = DW - (phone ? 16 : 152), H = DH - (phone ? 16 : 40), par = this.b.par, dp = devicePixelRatio || 1;
+    this.single = S.prefs.single || par > 1.05 || W < H * par * 1.15; const k = this.single ? 1 : 2;
+    this.ph = Math.floor(Math.min(H, W / k / par)); this.pw = Math.floor(this.ph * par); this.sx = Math.round((DW - this.pw * k) / 2); this.sy = Math.round((DH - this.ph) / 2); this.x0 = this.single ? 0 : this.pw;
+    Object.assign(this.stage.style, { left: this.sx + 'px', top: this.sy + 'px', width: this.pw * k + 'px', height: this.ph + 'px' });
     for (const [p, x] of [[this.L, 0], [this.Rr, this.x0]]) Object.assign(p.style, { left: x + 'px', width: this.pw + 'px', height: this.ph + 'px' });
-    this.desk.classList.toggle('zoom', this.z > 1); this.cw = Math.round(this.pw * Math.min(devicePixelRatio || 1, 2)); this.ch = Math.round(this.cw / this.b.par);
+    const q = Math.min(dp, 3, Math.sqrt(5.5e6 / (this.pw * this.ph))); this.cw = Math.round(this.pw * q); this.ch = Math.round(this.ph * q); this.EW = this.el.clientWidth; this.EH = this.el.clientHeight; this.dy = this.desk.offsetTop; this.gd = Math.min(dp, 3, Math.sqrt(9e6 / (this.EW * this.EH))) * (this.q || 1); this.gl?.size(this.EW, this.EH, this.gd);
     $('[data-r=mode]', this.el).innerHTML = this.single ? ic('two') + '<span>Çift sayfa</span>' : ic('one') + '<span>Tek sayfa</span>';
   }
-  relayout() { if (!this.ready || this.closed) return; this.finish(); const p = this.page(); this.layout(); this.cache.clear(); this.s = this.of(p); this.settle(); }
+  relayout() { if (!this.ready || this.closed) return; this.finish(); const p = this.page(); this.layout(); this.fresh(); this.s = this.of(p); this.view(1, 0, 0); this.land(); }
+  /* Yeni çizimler gelene kadar eskileri ekranda kalır, sayfa boş görünmez. */
+  fresh() { this.gen = (this.gen || 0) + 1; this.old = new Map([...[...this.old].filter(([n]) => [this.L, this.Rr].some((e) => +e.dataset.n === n)), ...this.cache]); this.cache.clear(); this.busy.clear(); this.hi.clear(); }
   get max() { return this.single ? this.N - 1 : Math.floor(this.N / 2); }
   of(p) { return this.single ? p - 1 : Math.floor(p / 2); }
   sp(s) { if (this.single) return [null, s + 1]; const l = 2 * s, r = l + 1; return [l >= 1 ? l : null, r <= this.N ? r : null]; }
   real(s) { return this.sp(s).filter((n) => n && n > this.o).map((n) => n - this.o); }
   page() { const [l, r] = this.sp(this.s); return r || l; }
   shift(s) { if (this.single) return 0; const [l, r] = this.sp(s); return !l ? -this.pw / 2 : !r ? this.pw / 2 : 0; }
-  get(n) {
+
+  /* ----- sayfa çizimi: gerekenler hemen, öndekiler boş zamanda ----- */
+  moving() { return this.flips.some((f) => !f.done) || !!this.g || !!this.tw; }
+  idle() { return this.moving() ? new Promise((ok) => this.held.push(ok)) : Promise.resolve(); }
+  free() { if (!this.moving()) for (const f of this.held.splice(0)) f(); }
+  async paintPage(n, w, h, job) {
+    if (n <= this.o) return coverCanvas(this.b, w, h);
+    const page = await this.pdf.getPage(n - this.o), v = page.getViewport({ scale: 1 }), c = cvs(w, h), g = c.getContext('2d', { alpha: false }), k = Math.min(w / v.width, h / v.height); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    const t = page.render({ canvasContext: g, viewport: page.getViewport({ scale: k, offsetX: (w - v.width * k) / 2, offsetY: (h - v.height * k) / 2 }) }); t.onContinue = (go) => { if (this.dead) return t.cancel(); !job.now && this.moving() ? this.held.push(go) : go(); };
+    await t.promise; page.cleanup(); return toned(c, S.prefs.paper);
+  }
+  get(n, now) {
     if (this.cache.has(n)) { const c = this.cache.get(n); this.cache.delete(n); this.cache.set(n, c); return Promise.resolve(c); }
-    const key = n + '@' + this.cw; if (this.busy.has(key)) return this.busy.get(key);
-    const w = this.cw, p = (n <= this.o ? coverCanvas(this.b, w, this.ch) : drawPage(this.pdf, n - this.o, w, this.ch)).then((c) => { this.busy.delete(key); if (w === this.cw) { this.cache.set(n, c); while (this.cache.size > 9) this.cache.delete(this.cache.keys().next().value); } return c; }, (e) => { this.busy.delete(key); throw e; });
-    this.busy.set(key, p); return p;
+    let j = this.busy.get(n); if (j) { if (now && !j.now) { j.now = true; for (const f of this.held.splice(0)) f(); } return j.p; }
+    const gen = this.gen; j = { now }; this.busy.set(n, j);
+    j.p = this.paintPage(n, this.cw, this.ch, j).then((c) => { if (gen !== this.gen) return c; this.busy.delete(n); this.cache.set(n, c); this.old.delete(n); const keep = new Set([this.L.dataset.n, this.Rr.dataset.n]); for (const k of this.cache.keys()) { if (this.cache.size <= (touch ? 9 : 12)) break; if (!keep.has(String(k))) this.cache.delete(k); } return c; }, (e) => { if (gen === this.gen) this.busy.delete(n); throw e; });
+    return j.p;
   }
-  paint(cv, n, i = 0, k = 1, back = false) {
-    cv.dataset.n = n || ''; const over = k > 1 ? 1.5 * this.cw / this.pw : 0, w = cv.width = Math.ceil(this.cw / k + over); if (k > 1) cv.style.width = w * this.pw / this.cw + 'px'; cv.height = this.ch; if (!n) return Promise.resolve();
-    const x = i * this.cw / k - (back ? over : 0), put = (c) => { if (cv.dataset.n === String(n) && cv.height === c.height) cv.getContext('2d').drawImage(c, x, 0, w, c.height, 0, 0, w, c.height); };
-    if (this.cache.has(n)) { put(this.cache.get(n)); return Promise.resolve(); }
-    return this.get(n).then(put, () => {});
+  best(n) { return this.cache.get(n) || this.old.get(n) || null; }
+  place(el, n) {
+    const id = n ? String(n) : ''; el.style.visibility = n ? '' : 'hidden'; el.dataset.n = id; if (!n) { el.replaceChildren(); return; }
+    const c = this.hi.get(n)?.c || this.best(n); if (c) { if (el.firstChild !== c) el.replaceChildren(c); } else el.replaceChildren();
+    if (!this.cache.has(n)) this.get(n, true).then((x) => { if (el.dataset.n !== id || this.hi.has(n) || this.dead) return; const blank = !el.firstChild; el.replaceChildren(x); if (blank) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 }); }, () => {});
   }
-  put(l, r) { const a = []; for (const [p, n] of [[this.L, l], [this.Rr, r]]) { p.style.visibility = n ? '' : 'hidden'; a.push(this.paint($('canvas', p), n)); $('.cast', p).style.opacity = 0; } return Promise.all(a); }
+  async warm() {
+    const me = this.wm = (this.wm || 0) + 1, up = (n) => { if (n && this.gl && this.cache.has(n)) this.gl.tex(this.cache.get(n)); };
+    for (const d of [0, 1, -1, 2]) { const s = this.s + d; if (s < 0 || s > this.max) continue; for (const n of this.sp(s)) { if (!n) continue; await this.idle(); if (me !== this.wm || this.dead) return; await this.get(n).catch(() => {}); if (Math.abs(d) < 2) { await this.idle(); await frame(); if (me !== this.wm || this.dead) return; up(n); } } }
+  }
+
+  /* ----- çevirme ----- */
   edges(s) { const f = this.max ? s / this.max : 1, m = clamp(this.N / 18, 3, 16), a = $('.bl', this.el), b = $('.br', this.el), sh = this.shift(s), one = this.single; a.style.width = one || !s ? 0 : f * m + 'px'; a.style.right = '100%'; b.style.width = (sh > 0 ? 0 : (1 - f) * m) + 'px'; b.style.left = '100%'; }
-  glow(x) { const g = $('.glow', this.el), h = this.single ? 0 : -x / this.pw * 100; g.style.left = Math.max(0, h) - 4 + '%'; g.style.right = Math.max(0, -h) - 4 + '%'; }
-  settle() {
-    this.glow(this.shift(this.s));
-    this.stage.style.transform = `translateX(${this.shift(this.s)}px)`; const [l, r] = this.sp(this.s), done = this.put(l, r); this.edges(this.s); this.foot(this.page());
-    done.then(async () => { for (const d of [1, -1, 2]) for (const n of this.s + d >= 0 && this.s + d <= this.max ? this.sp(this.s + d) : []) if (n && !this.closed) await this.get(n).catch(() => {}); });
-    $('[data-r=prev]', this.el).disabled = this.s <= 0; $('[data-r=next]', this.el).disabled = this.s >= this.max;
-    if (this.ready) this.save(); return done;
+  setX(x) { if (this.sh === x) return; this.sh = x; this.stage.style.transform = `translateX(${x}px)`; const g = $('.glow', this.el), h = this.single ? 0 : -x / this.pw * 100; g.style.left = Math.max(0, h) - 4 + '%'; g.style.right = Math.max(0, -h) - 4 + '%'; }
+  /* Altta duran iki sayfa: yeni başlayan yaprak bir kare sonra, biten yaprak iki kare önce sayılır; böylece geçişte titreme olmaz. */
+  base() {
+    let l = Infinity, r = -1; for (const f of this.flips) { const act = !f.done && f.age > 0, p = f.done ? (f.to ? f.b : f.a) : f.from; l = Math.min(l, act ? f.a : p); r = Math.max(r, act ? f.b : p); }
+    if (r < 0) l = r = this.s; const key = l + '|' + r + '|' + this.gen; if (this.bk === key && this.flips.length) return; this.bk = key; this.place(this.L, this.sp(l)[0]); this.place(this.Rr, this.sp(r)[1]);
   }
+  leaf(a, b, fwd, o = {}) {
+    const f = { a, b, from: fwd ? a : b, t: fwd ? 0 : 1, to: fwd ? 1 : 0, v: 0, age: 0, hard: a === 0 && !o.soft, cor: o.cor || 1, ms: o.ms || 760, drag: !!o.drag }; f.p0 = f.t; f.x = f.w = 0; f.need = [...this.sp(a), ...this.sp(b)].filter(Boolean); f.end = new Promise((ok) => f.ok = ok);
+    this.flips.push(f); this.flips.sort((p, q) => p.a - q.a); for (const n of [this.sp(a)[1], this.sp(b)[0]]) if (n && !this.cache.has(n)) this.get(n, true).catch(() => {}); if (!this.raf) { this.last = performance.now(); this.nf = this.lag = 0; this.raf = requestAnimationFrame((n) => this.tick(n)); } return f;
+  }
+  aim(f, to, spring) { f.to = to; f.drag = false; f.spring = spring; f.p0 = f.t; f.x = 0; }
+  tick(now) {
+    this.raf = 0; const gap = now - this.last || 16, dt = Math.min(this.nf++ < 3 ? 24 : 90, gap); this.last = now; this.lag = gap > this.hz * 1.7 && this.nf > 3 ? this.lag + 1 : 0; if (this.lag > 3) this.lighter();
+    for (const f of this.flips) {
+      if (f.done) { f.done++; continue; } f.age++;
+      if (f.drag) { const w = f.t; f.t += (f.goal - f.t) * (1 - Math.exp(-dt / 38)); f.v = (f.t - w) / dt; }
+      else if (f.spring) { for (let i = 0; i < 4; i++) { const h = dt / 4000; f.v += (-150 * (f.t - f.to) - 23 * f.v * 1e3) * h / 1e3; f.t += f.v * dt / 4; } if (Math.abs(f.t - f.to) < .004 && Math.abs(f.v) < 4e-4 || f.t < 0 || f.t > 1) { if (f.t < 0 && f.to || f.t > 1 && !f.to) { f.t = clamp(f.t, 0, 1); f.v = 0; } else { f.t = f.to; f.done = 1; } } }
+      else { const wait = f.x > .16 && f.w < 450 && f.need.some((n) => !this.best(n)); if (wait) f.w += dt; f.x = Math.min(1, f.x + dt / f.ms * (wait ? .12 : 1)); const x = f.x ** .84; f.t = f.p0 + (f.to - f.p0) * x * x * (3 - 2 * x); if (f.x >= 1) { f.t = f.to; f.done = 1; } }
+      if (f.done) f.ok();
+    }
+    this.draw(); this.base();
+    const L = this.flips; while (L.length && L[0].done > 2 && L[0].to) L.shift(); while (L.length && L.at(-1).done > 2 && !L.at(-1).to) L.pop();
+    if (L.length) this.raf = requestAnimationFrame((n) => this.tick(n)); else { if (this.gl) this.gl.cv.style.visibility = 'hidden'; this.land(); }
+  }
+  /* Ekran kartı yetişemezse dönen yaprağı daha az noktayla çizer; süre hep aynı kalır. */
+  lighter() { this.lag = 0; if (!this.gl || this.gd <= Math.max(.75, devicePixelRatio * .55)) return; this.q = (this.q || 1) * .72; this.gd *= .72; this.gl.size(this.EW, this.EH, this.gd); }
+  draw() {
+    let x = this.shift(this.flips[0]?.a ?? this.s); for (const f of this.flips) { const e = f.t * f.t * (3 - 2 * f.t); x += (this.shift(f.b) - this.shift(f.a)) * e; } this.setX(x);
+    if (!this.gl || !this.flips.length) return; const w = this.pw, n = this.flips.length, all = this.flips.map((f, i) => {
+      const t = f.t, u = clamp((t - .55) / .45, 0, 1), rad = Math.max(.4, w * (this.single ? .13 : .15) * Math.min(1, .3 + t * 2.4) * (1 - u * u)); return { front: f.hard ? this.cover || this.best(this.sp(f.a)[1]) : this.best(this.sp(f.a)[1]), back: this.single ? null : this.best(this.sp(f.b)[0]), hard: f.hard ? 1 : 0, ang: t * Math.PI, d: w * (1 - t), k: .5 * (1 - t) ** 1.5, r: rad, amt: f.hard ? 1 : clamp(rad / (w * .04), 0, 1), cor: f.cor, fade: this.single ? 1 - clamp((t - .72) / .26, 0, 1) : 1, bias: (t > .5 ? i - n : -i) * .0004 };
+    });
+    this.gl.draw(all, { size: [w, this.ph], c: [this.single ? w / 2 : 0, this.ph * .46], o: [this.sx + this.x0 + x, this.sy], desk: [this.DW, this.DH], all: [this.EW, this.EH], dy: this.dy, clip: this.v.z > 1.001 && [0, Math.round((this.EH - this.dy - this.DH) * this.gd), this.gl.cv.width, Math.round(this.DH * this.gd)], vz: this.v.z, vt: [this.v.x, this.v.y], D: Math.max(w * 2, this.ph) * 3.2, paper: PAPER[S.prefs.paper] || PAPER.beyaz, one: this.single ? 1 : 0 });
+    this.gl.cv.style.visibility = 'visible';
+  }
+  finish() { if (!this.flips.length) return; for (const f of this.flips) f.ok(); cancelAnimationFrame(this.raf); this.raf = 0; this.flips = []; if (this.gl) this.gl.cv.style.visibility = 'hidden'; this.land(); }
+  land() {
+    if (this.dead) return; this.bk = ''; this.setX(this.shift(this.s)); this.base(); this.edges(this.s); this.free(); if (this.closed) return; this.ui(); if (this.ready) { this.save(); this.warm(); this.sharp(); }
+  }
+  ui() { this.foot(this.page()); $('[data-r=prev]', this.el).disabled = this.s <= 0; $('[data-r=next]', this.el).disabled = this.s >= this.max; }
+  swap(s) { this.finish(); this.s = s; this.land(); this.stage.animate([{ opacity: .25 }, { opacity: 1 }], { duration: calm.matches ? 1 : 220 }); return Promise.resolve(); }
+  /* Uzak bir sayfaya tek yaprakla gider. */
+  to(s, ms = 820, o = {}) { s = clamp(s, 0, this.max); if (!this.ready || s === this.s) return Promise.resolve(); if (Math.abs(s - this.s) === 1 && !o.ms) return this.step(s - this.s); this.finish(); if (!this.gl || calm.matches) return this.swap(s); const fwd = s > this.s, f = this.leaf(Math.min(s, this.s), Math.max(s, this.s), fwd, { ms, ...o }); this.s = s; this.ui(); return f.end; }
+  /* Bir yaprak çevirir. Önceki yaprak havadayken basılırsa yenisi arkasından kalkar; ters yöne basılırsa havadaki yaprak geri döner. */
+  step(d) {
+    const s = this.s + d; if (!this.ready || s < 0 || s > this.max) return Promise.resolve(); if (!this.gl || calm.matches) return this.swap(s);
+    const a = Math.min(s, this.s), b = Math.max(s, this.s), f = this.flips.find((x) => x.a === a && x.b === b && !x.done); this.s = s; if (f) { this.aim(f, d > 0 ? 1 : 0, true); this.ui(); return f.end; }
+    if (this.flips.some((x) => x.done && x.a === a && x.b === b) || this.flips.filter((x) => !x.done).length > 4) { this.s = s - d; this.finish(); this.s = s; }
+    const n = this.leaf(a, b, d > 0, { ms: this.flips.length ? 600 : 760 }); this.hi.clear(); this.ui(); return n.end;
+  }
+  goto(p) { return this.to(this.of(p)); }
+
+  /* ----- alt çubuk ve kayıt ----- */
   foot(p) {
     const o = $$('output', this.el), N = this.b.pages, L = this.real(this.of(p)), v = L.at(-1) || 0; o[0].textContent = v ? `Sayfa ${L.join('–')} / ${N}` : 'Kapak'; o[1].textContent = v ? `%${Math.max(1, Math.round(v / N * 100))} okundu` : `${N} sayfa`;
     this.range.value = v || 1; this.range.style.setProperty('--p', (v && N > 1 ? (v - 1) / (N - 1) * 100 : 0) + '%');
@@ -837,101 +960,138 @@ class Reader {
   }
   /* görünür ve kullanımda olan süreyi toplar */
   measure() { const n = Date.now(), d = Math.min(n - this.tk, 15e3); this.tk = n; if (!document.hidden && n - this.act < IDLE) addTime(this.b, this.t0, d / 1000); if (n - this.fl > 3e4) { this.fl = n; flushStat(); } }
-  /* a<b yayılımları arasında dönen yaprak; t=0 -> a açık, t=1 -> b açık */
-  setup(a, b, fwd) {
-    const [al, ar] = this.sp(a), [bl, br] = this.sp(b); this.f = { a, b, fwd, t: fwd ? 0 : 1, hard: a === 0 && !this.single };
-    const leaf = document.createElement('div'); leaf.className = 'leaf'; Object.assign(leaf.style, { left: this.x0 + 'px', width: this.pw + 'px', height: this.ph + 'px' });
-    const K = this.f.hard ? 1 : KN; let par = leaf; const w = this.pw / K; this.strips = [];
-    for (let i = 0; i < K; i++) {
-      const s = document.createElement('div'); s.className = 'strip'; s.style.width = w + 'px'; s.style.left = (i ? w : 0) + 'px'; s.innerHTML = '<div class="f"><canvas></canvas><i></i></div><div class="f k"><canvas></canvas><i></i></div>';
-      par.append(s); par = s; const [c1, c2] = $$('canvas', s); this.paint(c1, ar, i, K); this.paint(c2, bl, K - 1 - i, K, true); this.strips.push([s, ...$$('i', s)]);
-    }
-    this.f.el = leaf; this.leafs.append(leaf); this.put(al, br); this.turn(this.f.t);
+
+  /* ----- yakınlaştırma ----- */
+  lim(z = this.v.z) { return [Math.max(0, (this.pw * (this.single ? 1 : 2) * z - this.DW) / 2 + 8), Math.max(0, (this.ph * z - this.DH) / 2 + 8)]; }
+  view(z, x, y) {
+    const v = this.v, was = v.z; v.z = z; v.x = x; v.y = y; this.vw.style.transform = z === 1 && !x && !y ? '' : `translate(${x}px,${y}px) scale(${z})`; this.desk.classList.toggle('zoom', z > 1.001);
+    if (was !== z) { const t = `%${Math.round(z * 100)}`; $('.zv', this.el).textContent = t; const b = $('.zb', this.el); b.textContent = t; b.classList.add('on'); clearTimeout(this.bt); this.bt = setTimeout(() => b.classList.remove('on'), 700); $('[data-r=out]', this.el).disabled = z <= 1.001; $('[data-r=in]', this.el).disabled = z >= ZMAX - .01; }
+    if (this.flips.length) this.draw(); clearTimeout(this.sht); if (this.ready) this.sht = setTimeout(() => this.sharp(), 140);
   }
-  turn(t) {
-    const f = this.f; f.t = t; const lag = f.hard ? 0 : .34; let prev = 0, last = null;
-    this.strips.forEach(([s, i1, i2], i) => {
-      const k = i / Math.max(1, this.strips.length - 1), u = clamp(t * (1 + lag) - lag * (f.fwd ? 1 - k : k), 0, 1), ang = -180 * u; s.style.transform = `rotateY(${ang - prev}deg)`; prev = ang;
-      const sh = Math.sin(u * Math.PI); if (last === null) last = sh; const g = (dir, m) => `linear-gradient(${dir}deg,rgba(11,13,30,${(last * m).toFixed(3)}),rgba(11,13,30,${(sh * m).toFixed(3)}))`; i1.style.background = g(90, .36); i2.style.background = g(270, .2); last = sh;
-    });
-    $('.cast', this.Rr).style.opacity = .42 * Math.max(0, 1 - t * 1.6) * (t > 0 ? 1 : 0); $('.cast', this.L).style.opacity = .34 * Math.max(0, t * 1.6 - .6) * (t < 1 ? 1 : 0);
-    if (this.single) f.el.style.opacity = clamp((1 - t) * 3, 0, 1);
-    const x = this.shift(f.a) * (1 - t) + this.shift(f.b) * t; this.stage.style.transform = `translateX(${x}px)`; this.glow(x);
+  /* px,py: masanın ortasına göre nokta; o nokta parmağın altında sabit kalır */
+  at(z, px, py) { const v = this.v, k = z / v.z; return [z, px - (px - v.x) * k, py - (py - v.y) * k]; }
+  fit(z, x, y) { z = clamp(z, 1, ZMAX); const [a, b] = this.lim(z); return z < 1.02 ? [1, 0, 0] : [z, clamp(x, -a, a), clamp(y, -b, b)]; }
+  glide([z, x, y], ms = 300) {
+    cancelAnimationFrame(this.tw); const v = { ...this.v }, t0 = performance.now(), d = calm.matches ? 1 : ms, k = z / v.z, fx = Math.abs(k - 1) > .001 ? (x - k * v.x) / (1 - k) : 0, fy = Math.abs(k - 1) > .001 ? (y - k * v.y) / (1 - k) : 0;
+    const go = (n) => { const q = clamp((n - t0) / d, 0, 1), e = 1 - (1 - q) ** 3; if (q >= 1) { this.tw = 0; this.view(z, x, y); this.free(); return; } if (Math.abs(k - 1) > .001) { const c = v.z * k ** e, m = c / v.z; this.view(c, fx - (fx - v.x) * m, fy - (fy - v.y) * m); } else this.view(z, v.x + (x - v.x) * e, v.y + (y - v.y) * e); this.tw = requestAnimationFrame(go); }; this.tw = requestAnimationFrame(go);
   }
-  run(to, ms) {
-    const f = this.f, t0 = f.t, st = performance.now(), d = calm.matches ? 1 : ms * Math.max(.35, Math.abs(to - t0)); f.to = to;
-    return new Promise((ok) => { f.ok = ok; const step = (n) => { if (this.f !== f) return; const x = clamp((n - st) / d, 0, 1), e = x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2; this.turn(t0 + (to - t0) * (t0 === 0 || t0 === 1 ? e : 1 - (1 - x) ** 3)); if (x < 1) requestAnimationFrame(step); else this.finish(); }; requestAnimationFrame(step); });
+  coast(vx, vy) { cancelAnimationFrame(this.tw); let l = performance.now(); const go = (n) => { const dt = Math.min(34, n - l), v = this.v, [a, b] = this.lim(); l = n; const k = Math.exp(-dt / 300); vx *= k; vy *= k; let x = v.x + vx * dt, y = v.y + vy * dt; if (Math.abs(x) > a) { x = clamp(x, -a, a); vx = 0; } if (Math.abs(y) > b) { y = clamp(y, -b, b); vy = 0; } this.view(v.z, x, y); if (Math.hypot(vx, vy) > .02) this.tw = requestAnimationFrame(go); else { this.tw = 0; this.free(); } }; this.tw = requestAnimationFrame(go); }
+  /* Yakınlaştırma durunca görünen sayfaları o büyüklükte yeniden çizer; yazı bulanık kalmaz. */
+  async sharp() {
+    if (this.dead || !this.ready || this.moving()) return; const z = this.v.z, k = Math.min(z, Math.sqrt((touch ? 11e6 : 18e6) / (this.cw * this.ch)), 4096 / Math.max(this.cw, this.ch));
+    if (z < 1.06 || k < 1.06) { if (this.hi.size && z < 1.06) { this.hi.clear(); for (const e of [this.L, this.Rr]) this.place(e, +e.dataset.n || null); } return; }
+    const me = this.shn = (this.shn || 0) + 1;
+    for (const e of [this.Rr, this.L]) { const n = +e.dataset.n; if (!n || this.hi.get(n)?.k >= k * .94) continue; const c = await this.paintPage(n, Math.round(this.cw * k), Math.round(this.ch * k), { now: false }).catch(() => null); if (!c || this.dead || me !== this.shn && this.v.z < 1.06) return; if (+e.dataset.n !== n || this.v.z < 1.06) continue; await this.idle(); if (+e.dataset.n !== n || this.v.z < 1.06) continue; this.hi.set(n, { c, k }); e.replaceChildren(c); if (me !== this.shn) return; }
   }
-  finish() { const f = this.f; if (!f) return; this.f = null; this.s = (f.to ?? (f.fwd ? 0 : 1)) ? f.b : f.a; this.settle(); requestAnimationFrame(() => f.el.remove()); f.ok?.(); }
-  to(s, ms = 900) { this.finish(); s = clamp(s, 0, this.max); if (s === this.s || !this.ready) return Promise.resolve(); const fwd = s > this.s; this.setup(Math.min(s, this.s), Math.max(s, this.s), fwd); return this.run(fwd ? 1 : 0, ms); }
-  goto(p) { return this.to(this.of(p)); }
+
+  /* ----- komutlar ----- */
   cmd(k) {
     this.act = Date.now();
     if (k === 'close') return this.close(); if (!this.ready) return;
-    if (k === 'next') this.to((this.f ? (this.finish(), this.s) : this.s) + 1); if (k === 'prev') this.to((this.f ? (this.finish(), this.s) : this.s) - 1);
-    if (k === 'in' || k === 'out') { const l = [1, 1.25, 1.6, 2, 2.6], i = clamp(l.indexOf(this.z) + (k === 'in' ? 1 : -1), 0, 4); if (l[i] !== this.z) { this.z = l[i]; this.relayout(); this.desk.scrollLeft = (this.desk.scrollWidth - this.desk.clientWidth) / 2; } }
-    if (k === 'mode') { S.prefs.single = !this.single; if (!S.prefs.single) this.z = 1; saveKv('prefs', S.prefs); this.relayout(); if (this.single && !S.prefs.single) toast('Çift sayfa için pencere dar ya da sayfalar yatay.'); }
-    if (k === 'paper') { const l = ['beyaz', 'krem', 'gece']; S.prefs.paper = l[(l.indexOf(S.prefs.paper) + 1) % 3]; saveKv('prefs', S.prefs); this.paper(); }
+    if (k === 'next' || k === 'prev') {
+      const d = k === 'next' ? 1 : -1, [a, b] = this.lim(), v = this.v; if (v.z > 1.001) { if (!this.single && a > this.pw * .2 && d * v.x > 1 && this.sp(this.s)[d > 0 ? 1 : 0]) return this.glide([v.z, -d * a, b], 420); if (this.s + d >= 0 && this.s + d <= this.max) this.glide([v.z, d * a, b], 520); } this.step(d);
+    }
+    if (k === 'in' || k === 'out') { const z = this.v.z, t = k === 'in' ? STEPS.find((x) => x > z * 1.04) || ZMAX : STEPS.findLast((x) => x < z * .96) || 1; this.glide(this.fit(...this.at(t, 0, 0))); }
+    if (k === 'fit') this.glide([1, 0, 0]);
+    if ((k === 'up' || k === 'down') && this.v.z > 1) this.glide(this.fit(this.v.z, this.v.x, this.v.y + (k === 'up' ? 1 : -1) * this.DH * .5), 260);
+    if (k === 'mode') { S.prefs.single = !this.single; saveKv('prefs', S.prefs); this.relayout(); if (this.single && !S.prefs.single) toast('Çift sayfa için pencere dar ya da sayfalar yatay.'); }
+    if (k === 'paper') { const l = ['beyaz', 'krem', 'gece']; S.prefs.paper = l[(l.indexOf(S.prefs.paper) + 1) % 3]; saveKv('prefs', S.prefs); this.finish(); this.paper(); this.fresh(); this.land(); }
     if (k === 'mark') { const m = this.b.marks, ns = this.real(this.s); if (!ns.length) return; const p = ns.at(-1), on = ns.filter((n) => m.includes(n)); if (on.length) this.b.marks = m.filter((n) => !on.includes(n)); else { m.push(p); m.sort((x, y) => x - y); toast(`Sayfa ${p} işaretlendi`); } this.b.mkt = Date.now(); saveBook(this.b); this.foot(this.page()); }
     if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : this.el.requestFullscreen?.().catch(() => {});
   }
   paper() { const p = S.prefs.paper; this.el.classList.toggle('krem', p === 'krem'); this.el.classList.toggle('gece', p === 'gece'); $('[data-r=paper] span', this.el).textContent = { beyaz: 'Beyaz', krem: 'Krem', gece: 'Gece' }[p]; }
+
+  /* ----- parmak, fare, izleme dörtgeni ----- */
   pointer() {
-    let g = null; const d = this.desk;
-    d.addEventListener('pointerdown', (e) => { if (!this.ready || this.z > 1 || e.button) return; g = { x: e.clientX, tm: e.timeStamp, lx: e.clientX, v: 0 }; d.setPointerCapture(e.pointerId); });
+    const d = this.desk, P = new Map(), rel = (e) => { const r = d.getBoundingClientRect(); return [e.clientX - r.left - this.DW / 2, e.clientY - r.top - this.DH / 2]; }; let lastTap = 0, tapT = 0;
+    const two = () => { const [a, b] = [...P.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, l: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; }, soft = (x, m) => Math.abs(x) <= m ? x : Math.sign(x) * (m + (Math.abs(x) - m) * .35);
+    d.addEventListener('pointerdown', (e) => {
+      if (!this.ready || this.closed || e.button || P.size > 1) return; e.preventDefault(); try { d.setPointerCapture(e.pointerId); } catch {} P.set(e.pointerId, rel(e)); cancelAnimationFrame(this.tw); this.tw = 0; const p = rel(e);
+      if (P.size === 2) { if (this.g?.f) this.drop(this.g.f, false); clearTimeout(tapT); const t = two(); this.g = { k: 'pinch', z: this.v.z, vx: this.v.x, vy: this.v.y, ...t }; return; }
+      this.g = { k: 'tap', x: p[0], y: p[1], lx: p[0], ly: p[1], t: e.timeStamp, t0: e.timeStamp, vx: 0, vy: 0, h: [[e.timeStamp, ...p]], ox: this.v.x, oy: this.v.y };
+    });
     d.addEventListener('pointermove', (e) => {
-      if (!g) return; const dx = e.clientX - g.x; g.v = e.clientX - g.lx; g.lx = e.clientX;
-      if (!g.on) { if (Math.abs(dx) < 8) return; this.finish(); const fwd = dx < 0, n = this.s + (fwd ? 1 : -1); if (n < 0 || n > this.max) { g = null; return; } g.on = true; g.fwd = fwd; this.setup(Math.min(n, this.s), Math.max(n, this.s), fwd); }
-      const q = clamp((g.fwd ? -dx : dx) / (this.pw * (this.single ? 1 : 1.7)), 0, 1); this.turn(g.fwd ? q : 1 - q);
+      if (!P.has(e.pointerId) || !this.g) return; const p = rel(e), g = this.g; P.set(e.pointerId, p);
+      if (g.k === 'pinch') { if (P.size < 2) return; const t = two(); let z = g.z * t.l / g.l; if (z < 1) z = 1 - (1 - z) * .45; if (z > ZMAX) z = ZMAX * (z / ZMAX) ** .3; const k = z / g.z; this.view(z, t.x - (g.x - g.vx) * k, t.y - (g.y - g.vy) * k); return; }
+      const dx = p[0] - g.x, dy = p[1] - g.y; if (!g.h) return; g.h.push([e.timeStamp, ...p]); while (g.h.length > 2 && e.timeStamp - g.h[0][0] > 100) g.h.shift(); const h = g.h[0], dt = Math.max(8, e.timeStamp - h[0]); g.vx = (p[0] - h[1]) / dt; g.vy = (p[1] - h[2]) / dt; g.lx = p[0]; g.ly = p[1]; g.t = e.timeStamp;
+      if (g.k === 'tap') {
+        if (Math.hypot(dx, dy) < 8) return; if (this.v.z > 1.001) g.k = 'pan';
+        else { if (Math.abs(dx) < Math.abs(dy) * .8) return; const f = dx < 0, s = this.s + (f ? 1 : -1); if (s < 0 || s > this.max) { g.k = 'none'; return; } g.k = 'turn'; g.fwd = f; g.x = p[0]; if (this.gl && !calm.matches) { if (this.flips.length) this.finish(); g.f = this.leaf(Math.min(s, this.s), Math.max(s, this.s), f, { drag: true, cor: g.y < 0 ? -1 : 1 }); g.f.goal = f ? .02 : .98; g.old = this.s; this.s = s; } return; }
+      }
+      if (g.k === 'pan') { const [a, b] = this.lim(); this.view(this.v.z, soft(g.ox + dx, a), soft(g.oy + dy, b)); }
+      if (g.k === 'turn' && g.f) { const q = clamp((g.fwd ? -1 : 1) * (p[0] - g.x) / (this.pw * (this.single ? 1.05 : 1.75)), 0, 1); g.f.goal = g.fwd ? .02 + q * .98 : .98 - q * .98; }
     });
     const up = (e) => {
-      if (!g) return; const o = g; g = null;
-      if (o.on) { const q = o.fwd ? this.f.t : 1 - this.f.t, go = e.type === 'pointerup' && (q > .4 || (o.fwd ? o.v < -5 : o.v > 5)); this.run(go === o.fwd ? 1 : 0, 700); }
-      else if (e.type === 'pointerup') { const r = this.stage.getBoundingClientRect(); this.cmd(e.clientX > r.left + r.width / 2 + (this.single ? -r.width * .2 : -this.shift(this.s)) ? 'next' : 'prev'); }
+      if (!P.delete(e.pointerId) || !this.g) return; const g = this.g, end = e.type === 'pointerup';
+      if (g.k === 'pinch') { if (P.size) { const p = [...P.values()][0]; this.glide(this.fit(this.v.z, this.v.x, this.v.y), 220); this.g = { k: 'none', x: p[0], y: p[1] }; } else this.g = null; if (!P.size) this.glide(this.fit(this.v.z, this.v.x, this.v.y), 220); return; }
+      if (P.size) return; this.g = null; const still = e.timeStamp - g.t > 90;
+      if (g.k === 'turn') { const dir = g.fwd ? -1 : 1, fast = !still && g.vx * dir > .35 || e.timeStamp - g.t0 < 320 && (g.lx - g.x) * dir > 40 && g.vx * dir > 0, slow = !still && g.vx * dir < -.2; if (g.f) { const q = g.fwd ? g.f.goal : 1 - g.f.goal; this.drop(g.f, end && !slow && (q > .33 || fast)); } else if (end && fast) this.step(g.fwd ? 1 : -1); }
+      else if (g.k === 'pan') {
+        const [a, b] = this.lim(), ox = g.ox + (g.lx - g.x); if (end && Math.abs(ox) > a + 90 && this.s - Math.sign(ox) >= 0 && this.s - Math.sign(ox) <= this.max) return this.cmd(ox > 0 ? 'prev' : 'next');
+        if (Math.abs(this.v.x) > a || Math.abs(this.v.y) > b) this.glide(this.fit(this.v.z, this.v.x, this.v.y), 260); else if (!still && Math.hypot(g.vx, g.vy) > .1) this.coast(g.vx, g.vy); else this.free();
+      } else if (g.k === 'tap' && end) {
+        const side = this.v.z > 1.001 ? 0 : Math.abs(g.x) < this.DW * .17 ? 0 : Math.sign(g.x), twice = e.timeStamp - lastTap < 320 && Math.hypot(g.x - this.tapX, g.y - this.tapY) < 40; this.tapX = g.x; this.tapY = g.y;
+        if (side) { lastTap = 0; this.cmd(side > 0 ? 'next' : 'prev'); } else if (twice) { lastTap = 0; clearTimeout(tapT); this.glide(this.v.z > 1.001 ? [1, 0, 0] : this.fit(...this.at(2.2, g.x, g.y)), 340); } else { lastTap = e.timeStamp; if (touch) tapT = setTimeout(() => this.el.classList.toggle('quiet'), 330); this.free(); }
+      } else this.free();
     };
     d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+    let wx = 0, wt = 0, lock = 0; d.addEventListener('wheel', (e) => {
+      e.preventDefault(); if (!this.ready || this.closed || this.g) return; this.act = Date.now(); const u = e.deltaMode ? 16 : 1, dx = e.deltaX * u, dy = e.deltaY * u, now = performance.now(); if (this.tw) { cancelAnimationFrame(this.tw); this.tw = 0; }
+      if (e.ctrlKey || e.metaKey) { const [px, py] = rel(e), z = clamp(this.v.z * Math.exp(-clamp(dy, -40, 40) * .011), 1, ZMAX); this.view(...this.fit(...this.at(z, px, py))); lock = now + 250; return; }
+      if (this.v.z > 1.001) { const [a, b] = this.lim(); this.view(this.v.z, clamp(this.v.x - dx, -a, a), clamp(this.v.y - dy, -b, b)); return; }
+      if (now - wt > 180) wx = 0; wt = now; if (now < lock) { lock = Math.max(lock, now + 90); return; } if (Math.abs(dx) > Math.abs(dy)) wx += dx; if (Math.abs(wx) > 50) { this.cmd(wx > 0 ? 'next' : 'prev'); wx = 0; lock = now + 420; }
+    }, { passive: false });
+    /* Safari: izleme dörtgeniyle iki parmak */
+    let gz = 1; for (const t of ['gesturestart', 'gesturechange', 'gestureend']) this.el.addEventListener(t, (e) => { e.preventDefault(); if (touch || !this.ready || this.closed) return; if (t === 'gesturestart') gz = this.v.z; if (t === 'gesturechange') this.view(...this.fit(...this.at(clamp(gz * e.scale, 1, ZMAX), ...rel(e)))); });
+    this.el.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false }); this.el.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   }
-  async open(from) {
-    const b = this.b, st = this.stage; this.s = 0; this.glow(this.shift(0)); this.foot(this.want); st.style.transform = `translateX(${this.shift(0)}px)`;
-    requestAnimationFrame(() => this.el.classList.add('on'));
-    const r = this.Rr.getBoundingClientRect(), fly = this.flyer(); let ar = b.ar, h = Math.min(r.height, r.width / ar), w = h * ar, to = { x: r.x + (r.width - w) / 2, y: r.y + (r.height - h) / 2, w, h };
-    const load = tx('files', 'readonly', (t) => t.objectStore('files').get(b.id)).then((f) => { if (!f) throw new Error('yok'); return loadPdf(f); });
-    load.catch(() => {});
-    await this.move(fly, from || { x: to.x, y: to.y + 60, w, h }, to, 750);
-    const wait = document.createElement('div'); wait.className = 'wait'; wait.textContent = 'Kitap açılıyor…'; const wt = setTimeout(() => this.desk.append(wait), 350);
-    try { this.pdf = await load; if (this.closed) { this.pdf.destroy(); fly.remove(); return; } await this.put(...this.sp(0)); const g = this.of(this.want); await Promise.all(this.sp(g).filter(Boolean).map((n) => this.get(n))); }
-    catch { clearTimeout(wt); wait.remove(); fly.remove(); toast('Kitap açılamadı.'); return this.close(true); }
-    clearTimeout(wt); wait.remove(); if (this.closed) { fly.remove(); return; }
-    this.edges(0); st.classList.add('on'); fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).finished.then(() => fly.remove());
-    const g = this.of(this.want), resumed = b.opened && g > 0; this.ready = true; this.tk = this.fl = Date.now(); this.tm = setInterval(() => this.measure(), 5e3);
-    if (g > 0) { await this.to(g, 1150); if (resumed && !this.closed) toast(`Kaldığın yer: sayfa ${b.last}`); } else this.settle();
+  drop(f, go) { this.aim(f, go === (f.from === f.a) ? 1 : 0, true); this.s = f.to ? f.b : f.a; this.ui(); }
+
+  /* ----- açılış ve kapanış ----- */
+  rect() { const r = this.desk.getBoundingClientRect(), x = r.x + this.sx + this.x0 + this.shift(0); return { x, y: r.y + this.sy, w: this.pw, h: this.ph }; }
+  async open(from, src) {
+    const b = this.b, g = this.of(this.want), t0 = performance.now(); this.s = 0; this.setX(this.shift(0)); this.edges(0); this.foot(this.want); this.src = src; if (src) src.style.visibility = 'hidden';
+    const load = tx('files', 'readonly', (t) => t.objectStore('files').get(b.id)).then((f) => { if (!f) throw new Error('yok'); return loadPdf(f); }).then((p) => { this.pdf = p; }); load.catch(() => {});
+    const cov = coverCanvas(b, this.cw, this.ch).then((c) => { this.cover = c; if (this.o || g) this.cache.set(1, c); });
+    const to = this.rect(), fly = this.flyer(to); requestAnimationFrame(() => this.el.classList.add('on'));
+    const land = this.move(fly, from || { x: to.x + to.w * .06, y: to.y + 70, w: to.w * .88, h: to.h * .88 }, to, from ? 620 : 420);
+    const wait = document.createElement('div'); wait.className = 'wait'; wait.innerHTML = '<i></i>Kitap açılıyor'; const wt = setTimeout(() => this.desk.append(wait), 1100), stop = () => { clearTimeout(wt); wait.remove(); };
+    try { await Promise.all([load, cov]); if (this.closed) return stop(); await Promise.all(this.sp(g).filter(Boolean).map((n) => this.get(n, true))); await land; }
+    catch (e) { console.warn(e); stop(); toast('Kitap açılamadı.'); return this.close(true); }
+    stop(); if (this.closed) return; if (this.gl && g) { for (const n of [this.cover, ...this.sp(g).map((n) => n && this.cache.get(n))]) if (n) this.gl.tex(n); }
+    this.place(this.L, null); this.place(this.Rr, 1); this.stage.classList.add('on'); await frame(); await frame(); if (this.closed) return; fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.then(() => fly.remove(), () => fly.remove());
+    const resumed = b.opened && g > 0; this.ready = true; this.tk = this.fl = Date.now(); this.tm = setInterval(() => this.measure(), 5e3); this.openMs = Math.round(performance.now() - t0);
+    if (g > 0) { await this.to(g, 900, { ms: 900 }); if (this.o === 0 && this.cache.get(1) === this.cover) this.cache.delete(1); if (resumed && !this.closed) toast(`Kaldığın yer: sayfa ${b.last}`); } else this.land();
   }
-  flyer() { const i = this.flyEl = new Image(); i.src = this.b.cover; i.className = 'fly'; i.alt = ''; document.body.append(i); return i; }
-  move(i, a, b, ms) { i.style.width = b.w + 'px'; i.style.height = b.h + 'px'; const m = (q, r) => `translate(${q.x}px,${q.y}px) scale(${q.w / b.w},${q.h / b.h}) rotate(${r}deg)`; i.style.transform = m(b, 0); if (calm.matches) return Promise.resolve(); const mid = { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - 10, w: (a.w + b.w) / 2, h: (a.h + b.h) / 2 }; return i.animate([{ transform: m(a, 0) }, { transform: m(mid, -3), offset: .45 }, { transform: m(b, 0) }], { duration: ms, easing: 'cubic-bezier(.4,0,.2,1)' }).finished; }
+  flyer(to) { const i = this.flyEl = document.createElement('div'); i.className = 'fly'; i.style.cssText = `width:${to.w}px;height:${to.h}px;background-color:${this.b.color}`; const m = new Image(); m.src = this.b.cover; m.alt = ''; i.append(m); document.body.append(i); return i; }
+  move(i, a, b, ms, k = b) { const m = (q) => `translate(${q.x}px,${q.y}px) scale(${q.w / k.w},${q.h / k.h})`; i.style.transform = m(b); if (calm.matches) return Promise.resolve(); const at = (e, up) => ({ x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e - up, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e }), arc = Math.min(36, Math.abs(a.y - b.y) * .12 + 10), n = 24, fr = Array.from({ length: n + 1 }, (_, k) => { const x = k / n, e = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; return { transform: m(at(e, Math.sin(x * Math.PI) * arc)) }; }); return i.animate(fr, { duration: ms }).finished.catch(() => {}); }
   async close(fail) {
-    if (this.closed) return; this.finish(); this.closed = true; this.flyEl?.remove(); clearTimeout(this.qt); clearTimeout(this.dt); clearTimeout(this.st); this.ro.disconnect(); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
-    if (this.ready) { clearInterval(this.tm); this.measure(); flushStat(); saveBook(this.b); } R = null; $('#app').inert = false; document.body.style.overflow = ''; document.body.classList.remove('reading'); const id = this.b.id;
-    if (!fail && this.ready) { S.hero = Math.max(0, heroList().indexOf(this.b)); render(false); }
-    const t = $$(`.book[data-id="${id}"]`).find((x) => { const q = x.getBoundingClientRect(); return q.width && q.bottom > 60 && q.top < innerHeight - 40; });
-    this.el.classList.remove('on');
-    if (t && this.ready && !calm.matches) {
-      const r = this.Rr.getBoundingClientRect(), q = t.getBoundingClientRect(), fly = this.flyer(); t.style.visibility = 'hidden';
-      await this.move(fly, { x: r.x, y: r.y, w: r.width, h: r.height }, { x: q.x, y: q.y, w: q.width, h: q.height }, 620); t.style.visibility = ''; fly.remove();
+    if (this.closed) return; const was = this.ready; if (this.flips.length) this.finish(); this.closed = true; this.g = null; cancelAnimationFrame(this.tw); this.tw = 0; for (const t of ['qt', 'dt', 'st', 'rt', 'sht', 'bt']) clearTimeout(this[t]); this.ro.disconnect(); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    if (was) { clearInterval(this.tm); this.measure(); flushStat(); saveBook(this.b); } const id = this.b.id;
+    if (was && !fail && !calm.matches) {
+      if (this.v.z > 1) { this.ready = false; this.glide([1, 0, 0], 180); await pause(190); } this.ready = true;
+      if (this.s > 0 && this.gl && this.cover) { const s = this.s; this.cache.set(1, this.cover); const f = this.leaf(0, s, false, { ms: 520 }); this.s = 0; await f.end; }
     }
-    t?.focus({ preventScroll: true }); setTimeout(() => { this.el.remove(); this.cache.clear(); this.pdf?.destroy(); }, 450);
+    R = null; $('#app').inert = false; document.body.style.overflow = ''; document.body.classList.remove('reading'); if (this.src?.isConnected) this.src.style.visibility = '';
+    if (!fail && was) { S.hero = Math.max(0, heroList().indexOf(this.b)); render(false); }
+    const t = $$(`.book[data-id="${id}"]`).find((x) => { const q = x.getBoundingClientRect(); return q.width && q.bottom > 60 && q.top < innerHeight - 40; }), r = this.rect(); this.flyEl?.remove();
+    if (t && was && !calm.matches) {
+      const q = ($('.front', t) || t).getBoundingClientRect(), fly = this.flyer(r); fly.style.transform = `translate(${r.x}px,${r.y}px)`; t.style.visibility = 'hidden'; await frame(); this.stage.style.visibility = 'hidden'; if (this.gl) this.gl.cv.style.visibility = 'hidden'; this.el.classList.remove('on');
+      const n = { x: q.x, y: q.y, w: q.width, h: q.height }; await this.move(fly, r, n, 520, r); t.style.visibility = ''; fly.remove();
+    } else this.el.classList.remove('on');
+    this.dead = true; t?.focus({ preventScroll: true }); setTimeout(() => { cancelAnimationFrame(this.raf); this.el.remove(); this.cache.clear(); this.old.clear(); this.hi.clear(); for (const f of this.held.splice(0)) f(); this.gl?.free(); this.gl = null; this.pdf?.destroy(); }, 450);
   }
 }
 let opening = false;
 async function openBook(id, el, page) {
-  let b = S.books.find((x) => x.id === id); if (!b || R || opening) return; let from = null;
+  let b = S.books.find((x) => x.id === id); if (!b || R || opening) return; let from = null, src = null;
   if (SY.first || b.away) {
     opening = true; try { if (SY.first) await Promise.race([SY.first, pause(2000)]); b = S.books.find((x) => x.id === id); if (!b || b.away && !await fetchToOpen(b)) return; } finally { opening = false; }
     if (R) return; if (el && !el.isConnected) el = $(`.book[data-id="${id}"]`);
   }
-  if (el) { const r = ($('.front', el) || $('img', el) || el).getBoundingClientRect(); from = { x: r.x, y: r.y, w: r.width, h: r.height }; }
-  R = new Reader(b, page); R.open(from);
+  if (el) { const r = ($('.front', el) || $('img', el) || el).getBoundingClientRect(); from = { x: r.x, y: r.y, w: r.width, h: r.height }; if (el.classList.contains('book')) src = el; }
+  R = new Reader(b, page); R.open(from, src);
 }
-
 
 
 /* ---------- okuma ölçümü ---------- */
@@ -1032,7 +1192,7 @@ function tipFor(c) {
 const GH = 'https://api.github.com', DEPO = 'kutuphanem-kitaplar', PART = 8 * 1024 * 1024;
 const NEWURL = `https://github.com/new?name=${DEPO}&visibility=private`;
 const KEYURL = 'https://github.com/settings/personal-access-tokens/new?name=Kutuphanem&description=Kutuphanem%20kitap%20esitleme&expires_in=366&contents=write';
-const SY = { on: null, dev: '', gone: {}, catsT: 0, peers: {}, tree: new Map(), run: null, again: false, first: null, haul: false, stop: null, prog: null, err: '', t: 0 };
+const SY = { on: null, where: 'Kitapların bu cihazda ve yalnızca senin gördüğün gizli GitHub deponda durur.', dev: '', gone: {}, catsT: 0, peers: {}, tree: new Map(), run: null, again: false, first: null, haul: false, stop: null, prog: null, err: '', t: 0 };
 const cy = (s) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (b >>> 0).toString(16).padStart(8, '0') + (a >>> 0).toString(16).padStart(8, '0'); };
 const keyOf = (b) => cy(`${String(b.file).normalize('NFC')}|${b.size}`);
 const mb = (n) => n < 1e6 ? '1 MB\'dan az' : n < 1e9 ? `${Math.round(n / 1e6)} MB` : `${(n / 1e9).toFixed(1).replace('.', ',')} GB`;
@@ -1225,6 +1385,8 @@ async function startSync() {
   addEventListener('online', () => sync()); setInterval(() => { if (!document.hidden) sync(); }, 9e4);
   document.addEventListener('visibilitychange', async () => { if (!SY.on?.repo) return; if (!document.hidden) return sync(); if (R?.ready) R.measure(); await flushStat(); if (SY.on.t && !SY.run) pushState(true).catch(() => {}); });
 }
+const install = () => {};
+const MEM = null;
 
 /* ---------- olaylar ---------- */
 $('#app').addEventListener('click', (e) => {
@@ -1249,7 +1411,7 @@ for (const k of ['pointerover', 'focusin']) $('#app').addEventListener(k, (e) =>
 $('#veil').onclick = closeSet;
 $('#set').addEventListener('click', async (e) => {
   const t = e.target.closest('[data-s]'); if (!t) return; const a = t.dataset.s, c = t.closest('[data-cat]')?.dataset.cat, i = S.cats.indexOf(c);
-  if (a === 'close') closeSet(); if (a === 'pick') $('#file').click(); if (a === 'sync') sync(); if (a === 'getall') getAll(); if (a === 'unlink') { if (t.dataset.sure) unlink(); else { t.dataset.sure = 1; t.textContent = 'Emin misin? Kes'; } } if (a === 'backup') backup(); if (a === 'restore') $('#bak').click();
+  if (a === 'close') closeSet(); if (a === 'pick') $('#file').click(); if (a === 'sync') sync(); if (a === 'install') install(); if (a === 'getall') getAll(); if (a === 'unlink') { if (t.dataset.sure) unlink(); else { t.dataset.sure = 1; t.textContent = 'Emin misin? Kes'; } } if (a === 'backup') backup(); if (a === 'restore') $('#bak').click();
   if (a === 'tab') { S.tab = t.dataset.t; drawSet(); $('#set .stabs [aria-current]').focus(); }
   if (a === 'edit') editBook(S.books.find((b) => b.id === t.dataset.id));
   if (a === 'theme') { S.prefs.night = !!t.dataset.m; saveKv('prefs', S.prefs); document.body.classList.toggle('night', S.prefs.night); $$('.seg button', t.closest('.opt2')).forEach((x) => x.setAttribute('aria-pressed', x === t)); }
@@ -1264,9 +1426,9 @@ $('#bak').onchange = (e) => { if (e.target.files[0]) restore(e.target.files[0]);
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
   if (R) {
-    if (e.target.type === 'range') return; const z = R.z > 1;
-    const k = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Escape: 'close', '+': 'in', '=': 'in', '-': 'out', f: 'full', b: 'mark' }[e.key] || (e.key === ' ' && e.target.tagName !== 'BUTTON' ? 'next' : null);
-    if (k && !e.metaKey && !e.ctrlKey && !(z && e.key.startsWith('Arrow') && e.shiftKey)) { e.preventDefault(); R.cmd(k); } return;
+    if (e.target.type === 'range') return;
+    const k = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Escape: 'close', '+': 'in', '=': 'in', '-': 'out', 0: 'fit', ArrowUp: 'up', ArrowDown: 'down', f: 'full', b: 'mark' }[e.key] || (e.key === ' ' && e.target.tagName !== 'BUTTON' ? 'next' : null);
+    if (k && (!e.metaKey && !e.ctrlKey || /^[-+=0]$/.test(e.key))) { e.preventDefault(); R.cmd(k); } return;
   }
   if (back) { if (e.key === 'Escape') closeSet(); return; }
   if ($('#flow') && !/INPUT|SELECT/.test(e.target.tagName)) { if (e.key === 'ArrowRight') heroGo(S.hero + 1); if (e.key === 'ArrowLeft') heroGo(S.hero - 1); }
@@ -1281,7 +1443,7 @@ addEventListener('pagehide', () => { if (R?.ready) { R.measure(); flushStat(); s
 (async () => {
   await Promise.all([400, 500, 600, 700].map((w) => document.fonts.load(`${w} 20px Poppins`, 'Ağşİı')));
   try {
-    dbh = await openDb(); S.books = await tx('books', 'readonly', (t) => t.objectStore('books').getAll());
+    dbh = await openDb().catch((e) => { if (!MEM) throw e; return MEM(); }); S.books = await tx('books', 'readonly', (t) => t.objectStore('books').getAll());
     S.cats = await getKv('cats') || S.cats; S.log = await getKv('log') || {}; S.stat = await getKv('stat') || newStat(); const pr = await getKv('prefs') || {}; if (pr.lay && !pr.mode) pr.mode = pr.lay === 'list' ? 'list' : 'shelf'; Object.assign(S.prefs, pr); S.pending = await getKv('pending') || []; S.own = { stat: S.stat, log: S.log }; await startSync();
   } catch { toast('Tarayıcı kayıt tutmaya izin vermiyor. Gizli pencerede olabilirsin.'); }
   for (const b of S.books) if (!b.mode) { try { const k = b.coverKind; Object.assign(b, k === 'img' ? { img: b.cover, imgAr: b.ar, imgTone: b.color, mode: 'image' } : k === 'text' ? { mode: 'text' } : { page: b.cover, par1: b.ar, tone: b.color, mode: looksCover(await loadImg(b.cover)) ? 'page' : 'text' }); await saveBook(applyCover(b)); } catch { b.mode = undefined; } }
